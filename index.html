@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMTEL Ltd — Leading Telecommunications in Somalia</title>
+  <meta name="description" content="AMTEL Ltd is a leading telecommunications company in Somalia, providing mobile and fixed voice services, 4G, 3G, 2G, messaging, mobile money (MyCash), cloud services, and broadband internet." />
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       AMTEL BRAND COLORS (from amtelkom.com CSS)
+       --red:   #EC1B23  (primary brand red)
+       --dark:  #0C2B4B  (dark navy)
+       --bg:    #092139  (deep navy copyright bg)
+       --green: #00A859  (accent green)
+    ============================================================ */
+    :root {
+      --bg:          #080F1E;
+      --bg2:         #0C1A2E;
+      --bg3:         #0C2B4B;
+      --red:         #EC1B23;
+      --red2:        #FF3B42;
+      --red-glow:    rgba(236, 27, 35, 0.40);
+      --red-glow-sm: rgba(236, 27, 35, 0.18);
+      --green:       #00A859;
+      --green-glow:  rgba(0, 168, 89, 0.3);
+      --navy:        #0C2B4B;
+      --glass:       rgba(12, 43, 75, 0.45);
+      --glass-b:     rgba(236, 27, 35, 0.22);
+      --glass-b2:    rgba(255,255,255,0.07);
+      --white:       #FFFFFF;
+      --text:        rgba(255,255,255,0.82);
+      --muted:       rgba(255,255,255,0.45);
+      --radius:      16px;
+      --radius-lg:   24px;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+    /* ============================================================
+       BACKGROUND — grid + radial glow
+    ============================================================ */
+    .grid-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(236,27,35,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(236,27,35,0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+    }
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    /* ============================================================
+       TOPBAR
+    ============================================================ */
+    .topbar {
+      background: var(--red);
+      padding: 6px 0;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .topbar-inner {
+      max-width: 1300px; margin: 0 auto; padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+    }
+    .topbar a { color: rgba(255,255,255,0.9); }
+    .topbar a:hover { color: #fff; }
+    .topbar-links { display: flex; gap: 20px; align-items: center; }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    nav {
+      position: sticky; top: 0; z-index: 1000;
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      background: rgba(8,15,30,0.88);
+      border-bottom: 1px solid rgba(236,27,35,0.2);
+      transition: all 0.3s;
+    }
+    .nav-inner {
+      max-width: 1300px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 32px; height: 76px;
+    }
+    .nav-logo img {
+      height: 52px; width: auto;
+      filter: drop-shadow(0 0 10px rgba(236,27,35,0.4));
+      transition: filter 0.3s;
+    }
+    .nav-logo img:hover { filter: drop-shadow(0 0 20px rgba(236,27,35,0.8)); }
+    .nav-logo .fallback {
+      display:none; font-family:'Space Grotesk',sans-serif;
+      font-size:1.6rem; font-weight:800;
+      background:linear-gradient(135deg,var(--red),var(--red2));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+
+    .nav-links { display:flex; gap:4px; align-items:center; }
+    .nav-links a, .nav-dropdown > a {
+      padding: 8px 15px; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 500; color: var(--text);
+      transition: all 0.2s; white-space: nowrap;
+    }
+    .nav-links a:hover { background: rgba(236,27,35,0.12); color: var(--white); }
+
+    .nav-dropdown { position:relative; }
+    .nav-dropdown .dropdown-menu {
+      display:none; position:absolute; top:calc(100% + 8px); left:0;
+      background:rgba(12,26,46,0.97); border:1px solid rgba(236,27,35,0.2);
+      border-radius:var(--radius); min-width:190px; padding:8px;
+      backdrop-filter:blur(20px);
+      box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    }
+    .nav-dropdown:hover .dropdown-menu { display:block; }
+    .dropdown-menu a {
+      display:block; padding:10px 14px; border-radius:8px;
+      font-size:0.85rem; color:var(--text); transition:all 0.2s;
+    }
+    .dropdown-menu a:hover { background:rgba(236,27,35,0.12); color:var(--white); }
+
+    .nav-cta {
+      padding:10px 24px; border-radius:10px;
+      background:var(--red);
+      color:var(--white); font-size:0.875rem; font-weight:700;
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow:0 0 24px rgba(236,27,35,0.45);
+      transition:all 0.3s; cursor:pointer;
+    }
+    .nav-cta:hover { background:var(--red2); box-shadow:0 0 40px rgba(236,27,35,0.7); transform:translateY(-2px); }
+
+    .mobile-toggle { display:none; background:none; border:none; color:var(--white); font-size:1.4rem; cursor:pointer; }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      position:relative; min-height:calc(100vh - 108px);
+      display:flex; align-items:center; overflow:hidden;
+    }
+    .hero-bg {
+      position:absolute; inset:0; z-index:0;
+      background:
+        radial-gradient(ellipse 70% 70% at 70% 50%, rgba(236,27,35,0.14) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 10% 80%, rgba(12,43,75,0.5) 0%, transparent 60%);
+    }
+    .hero-inner {
+      position:relative; z-index:2;
+      max-width:1300px; margin:0 auto; padding:40px 32px;
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:60px; align-items:center; width:100%;
+    }
+
+    /* Badge */
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 16px; border-radius:100px;
+      background:rgba(236,27,35,0.12); border:1px solid rgba(236,27,35,0.35);
+      font-size:0.75rem; font-weight:700; color:var(--red2);
+      letter-spacing:0.08em; text-transform:uppercase; margin-bottom:24px;
+    }
+    .hero-badge .dot {
+      width:7px; height:7px; border-radius:50%; background:var(--red);
+      animation:pulse-red 2s infinite;
+    }
+    @keyframes pulse-red {
+      0%,100%{box-shadow:0 0 0 0 rgba(236,27,35,0.6);}
+      50%{box-shadow:0 0 0 7px rgba(236,27,35,0);}
+    }
+
+    .hero-h1 {
+      font-family:'Space Grotesk',sans-serif;
+      font-size:clamp(2.4rem,4.5vw,3.8rem);
+      font-weight:800; line-height:1.1; margin-bottom:24px;
+      letter-spacing:-0.02em;
+    }
+    .hero-h1 .red-text {
+      background:linear-gradient(135deg,var(--red),#FF5A5F);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text;
+      filter:drop-shadow(0 0 28px rgba(236,27,35,0.5));
+    }
+    .hero-sub {
+      font-size:1.02rem; color:var(--text); margin-bottom:40px;
+      line-height:1.75; max-width:490px;
+    }
+
+    .hero-btns { display:flex; gap:16px; flex-wrap:wrap; }
+    .btn-red {
+      padding:14px 32px; border-radius:12px; font-weight:700; font-size:0.95rem;
+      background:var(--red); color:var(--white);
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow:0 0 32px rgba(236,27,35,0.5), 0 8px 32px rgba(0,0,0,0.3);
+      transition:all 0.3s; cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn-red:hover { background:var(--red2); transform:translateY(-3px); box-shadow:0 0 50px rgba(236,27,35,0.7),0 16px 48px rgba(0,0,0,0.4); }
+
+    .btn-ghost {
+      padding:14px 32px; border-radius:12px; font-weight:700; font-size:0.95rem;
+      color:var(--white); background:rgba(255,255,255,0.07);
+      border:1px solid rgba(255,255,255,0.18);
+      transition:all 0.3s; cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn-ghost:hover { background:rgba(255,255,255,0.13); transform:translateY(-3px); box-shadow:0 8px 30px rgba(0,0,0,0.3); }
+
+    .btn-green {
+      padding:10px 24px; border-radius:10px; font-weight:700; font-size:0.875rem;
+      background:var(--green); color:var(--white);
+      border:none; box-shadow:0 0 20px rgba(0,168,89,0.4);
+      transition:all 0.3s; cursor:pointer;
+    }
+    .btn-green:hover { transform:translateY(-2px); box-shadow:0 0 35px rgba(0,168,89,0.6); }
+
+    .hero-stats { display:flex; gap:32px; margin-top:48px; flex-wrap:wrap; }
+    .hero-stat .num {
+      font-family:'Space Grotesk',sans-serif; font-size:1.8rem; font-weight:800;
+      background:linear-gradient(135deg,var(--white),#FF8A8D);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .hero-stat .label { font-size:0.75rem; color:var(--muted); margin-top:2px; text-transform:uppercase; letter-spacing:0.06em; }
+
+    /* Globe */
+    .hero-globe {
+      position:relative; display:flex; align-items:center;
+      justify-content:center; height:540px;
+    }
+    #globe-canvas { width:100%!important; height:100%!important; }
+    .globe-ring {
+      position:absolute; border-radius:50%;
+      border:1px solid rgba(236,27,35,0.15);
+      animation:spin-ring 22s linear infinite;
+    }
+    .globe-ring-1 { inset:-24px; }
+    .globe-ring-2 { inset:-48px; border-color:rgba(12,43,75,0.3); animation-duration:40s; animation-direction:reverse; }
+    .globe-ring-3 { inset:-80px; border-color:rgba(236,27,35,0.06); animation-duration:60s; }
+    @keyframes spin-ring {
+      from { transform:rotateZ(0deg) rotateX(68deg); }
+      to   { transform:rotateZ(360deg) rotateX(68deg); }
+    }
+    .orbit-dot {
+      position:absolute; border-radius:50%;
+      box-shadow:0 0 12px currentColor, 0 0 24px currentColor;
+    }
+    .orbit-dot-1 { width:10px; height:10px; color:var(--red); background:var(--red); animation:orbit1 7s linear infinite; }
+    .orbit-dot-2 { width:7px; height:7px; color:var(--green); background:var(--green); animation:orbit1 12s linear infinite reverse; animation-delay:-5s; }
+    .orbit-dot-3 { width:5px; height:5px; color:#fff; background:#fff; animation:orbit1 18s linear infinite; animation-delay:-8s; }
+    @keyframes orbit1 {
+      from { transform:rotate(0deg) translateX(220px) rotate(0deg); }
+      to   { transform:rotate(360deg) translateX(220px) rotate(-360deg); }
+    }
+
+    .scroll-indicator {
+      position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
+      z-index:2; display:flex; flex-direction:column; align-items:center; gap:8px;
+      color:var(--muted); font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase;
+    }
+    .scroll-line {
+      width:1px; height:40px;
+      background:linear-gradient(180deg,var(--red),transparent);
+      animation:scroll-drop 1.6s ease-in-out infinite;
+    }
+    @keyframes scroll-drop { 0%{opacity:0;transform:scaleY(0);transform-origin:top;} 50%{opacity:1;transform:scaleY(1);} 100%{opacity:0;} }
+
+    /* ============================================================
+       SHARED SECTION STYLES
+    ============================================================ */
+    section { position:relative; z-index:1; }
+    .section-inner { max-width:1300px; margin:0 auto; padding:0 32px; }
+
+    .section-label {
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:0.72rem; font-weight:700; letter-spacing:0.12em;
+      text-transform:uppercase; color:var(--red); margin-bottom:12px;
+    }
+    .section-label::before {
+      content:''; display:block; width:20px; height:2px; background:var(--red);
+    }
+    .section-title {
+      font-family:'Space Grotesk',sans-serif;
+      font-size:clamp(1.8rem,3.2vw,2.5rem);
+      font-weight:700; line-height:1.2; margin-bottom:16px; letter-spacing:-0.02em;
+    }
+    .section-sub { font-size:0.97rem; color:var(--text); max-width:560px; line-height:1.75; }
+    .section-head { margin-bottom:60px; }
+    .section-head.center { text-align:center; }
+    .section-head.center .section-sub { margin:0 auto; }
+    .section-head.center .section-label { justify-content:center; }
+    .section-head.center .section-label::before { display:none; }
+    .section-head.center .section-label::after { content:''; display:block; width:20px; height:2px; background:var(--red); }
+
+    .red-line { height:3px; width:48px; background:var(--red); border-radius:2px; margin:18px 0; }
+    .red-line.center { margin:18px auto; }
+
+    /* Glass card */
+    .glass-card {
+      background:var(--glass); border:1px solid var(--glass-b2);
+      border-radius:var(--radius-lg); backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      transition:all 0.4s cubic-bezier(0.23,1,0.32,1); overflow:hidden;
+    }
+    .glass-card:hover {
+      border-color:rgba(236,27,35,0.35);
+      box-shadow:0 0 40px rgba(236,27,35,0.12), 0 20px 60px rgba(0,0,0,0.35);
+      transform:translateY(-6px);
+    }
+
+    /* ============================================================
+       FEATURES STRIP
+    ============================================================ */
+    #features-strip {
+      padding:80px 0;
+      background:linear-gradient(180deg,transparent,rgba(12,43,75,0.15),transparent);
+      border-top:1px solid rgba(236,27,35,0.1);
+    }
+    .strip-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .strip-card { padding:32px; display:flex; align-items:flex-start; gap:20px; }
+    .strip-icon {
+      flex-shrink:0; width:58px; height:58px; border-radius:14px;
+      background:rgba(236,27,35,0.12); border:1px solid rgba(236,27,35,0.25);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.3rem; color:var(--red); transition:all 0.3s;
+    }
+    .strip-card:hover .strip-icon { background:var(--red); color:#fff; box-shadow:0 0 20px rgba(236,27,35,0.5); }
+    .strip-title { font-size:1rem; font-weight:700; margin-bottom:8px; }
+    .strip-text { font-size:0.875rem; color:var(--text); line-height:1.65; }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    #about { padding:120px 0; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .about-img-wrap { position:relative; }
+    .about-corner { position:absolute; top:-16px; left:-16px; width:56px; height:56px; border-top:3px solid var(--red); border-left:3px solid var(--red); border-radius:4px 0 0 0; z-index:2; }
+    .about-corner-br { position:absolute; bottom:-16px; right:-16px; width:56px; height:56px; border-bottom:3px solid var(--green); border-right:3px solid var(--green); border-radius:0 0 4px 0; z-index:2; }
+    .about-img-main {
+      border-radius:var(--radius-lg); width:100%; object-fit:cover; height:420px;
+      border:1px solid rgba(236,27,35,0.2);
+      box-shadow:0 0 60px rgba(236,27,35,0.1),0 40px 80px rgba(0,0,0,0.4);
+    }
+    .about-img-float {
+      position:absolute; bottom:-32px; right:-32px; width:46%; height:170px;
+      border-radius:var(--radius); object-fit:cover;
+      border:2px solid rgba(236,27,35,0.35);
+      box-shadow:0 20px 60px rgba(0,0,0,0.4);
+    }
+    .about-checks { margin:28px 0; display:flex; flex-direction:column; gap:14px; }
+    .about-check { display:flex; align-items:center; gap:12px; font-size:0.93rem; color:var(--text); }
+    .about-check i { color:var(--green); font-size:1rem; flex-shrink:0; }
+    .about-cta-row { display:flex; align-items:center; gap:20px; margin-top:32px; flex-wrap:wrap; }
+    .about-phone { display:flex; align-items:center; gap:12px; font-size:0.95rem; font-weight:600; }
+    .about-phone .ph-icon {
+      width:42px; height:42px; border-radius:50%;
+      background:rgba(236,27,35,0.12); border:1px solid rgba(236,27,35,0.3);
+      display:flex; align-items:center; justify-content:center; color:var(--red);
+    }
+
+    /* ============================================================
+       PRICING
+    ============================================================ */
+    #pricing {
+      padding:120px 0;
+      background:linear-gradient(180deg,transparent,rgba(12,43,75,0.2),transparent);
+    }
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; perspective:1200px; }
+    .pricing-card {
+      padding:44px 32px; border-radius:var(--radius-lg);
+      background:var(--glass); border:1px solid var(--glass-b2);
+      backdrop-filter:blur(16px); text-align:center; cursor:pointer;
+      transition:all 0.4s cubic-bezier(0.23,1,0.32,1); position:relative; overflow:hidden;
+    }
+    .pricing-card::after {
+      content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg,transparent,var(--red),transparent); opacity:0; transition:opacity 0.3s;
+    }
+    .pricing-card:hover::after { opacity:1; }
+    .pricing-card:hover { border-color:rgba(236,27,35,0.4); box-shadow:0 0 60px rgba(236,27,35,0.15),0 32px 80px rgba(0,0,0,0.4); transform:translateY(-12px); }
+    .pricing-card.featured {
+      background:linear-gradient(160deg,rgba(236,27,35,0.2),rgba(12,43,75,0.4));
+      border-color:rgba(236,27,35,0.5);
+      box-shadow:0 0 50px rgba(236,27,35,0.25),0 20px 60px rgba(0,0,0,0.35);
+      transform:scale(1.04);
+    }
+    .pricing-card.featured:hover { transform:scale(1.04) translateY(-12px); }
+    .popular-tag {
+      position:absolute; top:0; left:50%; transform:translateX(-50%);
+      background:var(--red); color:#fff; font-size:0.68rem; font-weight:800;
+      letter-spacing:0.1em; padding:5px 24px;
+      border-radius:0 0 12px 12px;
+    }
+    .plan-name { font-size:0.75rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--red); margin-bottom:20px; }
+    .plan-price { margin:20px 0; }
+    .plan-price .dollar { font-size:1.3rem; font-weight:700; vertical-align:top; margin-top:8px; display:inline-block; color:var(--red); }
+    .plan-price .amount {
+      font-family:'Space Grotesk',sans-serif; font-size:3.6rem; font-weight:800; line-height:1;
+      background:linear-gradient(135deg,var(--white),#FF8A8D);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .plan-price .period { font-size:0.85rem; color:var(--muted); margin-left:4px; }
+    .plan-divider { height:1px; background:rgba(255,255,255,0.08); margin:24px 0; }
+    .plan-features { display:flex; flex-direction:column; gap:14px; margin-bottom:32px; }
+    .plan-feature { display:flex; align-items:center; gap:10px; font-size:0.9rem; color:var(--text); }
+    .plan-feature i { color:var(--green); }
+    .plan-feature strong { color:var(--white); }
+
+    /* ============================================================
+       PERSONAL PRODUCTS
+    ============================================================ */
+    #personal-products {
+      padding:120px 0;
+      background:linear-gradient(180deg,transparent,rgba(12,43,75,0.12),transparent);
+    }
+    .products-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+    .product-card {
+      padding:28px 20px; border-radius:var(--radius);
+      background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07);
+      text-align:center; cursor:pointer;
+      transition:all 0.35s cubic-bezier(0.23,1,0.32,1); position:relative; overflow:hidden;
+    }
+    .product-card::before {
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(circle at 50% 0%, rgba(236,27,35,0.1), transparent 70%);
+      opacity:0; transition:opacity 0.3s;
+    }
+    .product-card:hover::before { opacity:1; }
+    .product-card:hover { border-color:rgba(236,27,35,0.4); transform:translateY(-8px); box-shadow:0 0 40px rgba(236,27,35,0.12),0 20px 50px rgba(0,0,0,0.3); }
+    .prod-icon {
+      width:58px; height:58px; border-radius:50%; margin:0 auto 16px;
+      background:rgba(236,27,35,0.1); border:1px solid rgba(236,27,35,0.25);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.3rem; color:var(--red); transition:all 0.3s;
+    }
+    .product-card:hover .prod-icon { background:var(--red); color:#fff; box-shadow:0 0 20px rgba(236,27,35,0.5); }
+    .prod-name { font-size:0.88rem; font-weight:600; color:var(--white); transition:color 0.3s; }
+
+    /* ============================================================
+       BUSINESS PRODUCTS
+    ============================================================ */
+    #business-products { padding:120px 0; }
+    .biz-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+    .biz-card { padding:40px; }
+    .biz-icon {
+      width:64px; height:64px; border-radius:16px; margin-bottom:24px;
+      background:rgba(236,27,35,0.12); border:1px solid rgba(236,27,35,0.28);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.5rem; color:var(--red); transition:all 0.3s;
+    }
+    .biz-card:hover .biz-icon { background:var(--red); color:#fff; box-shadow:0 0 24px rgba(236,27,35,0.5); }
+    .biz-card h3 { font-size:1.1rem; font-weight:700; margin-bottom:12px; }
+    .biz-card p { font-size:0.88rem; color:var(--text); line-height:1.7; }
+
+    /* ============================================================
+       MYCASH
+    ============================================================ */
+    #mycash {
+      padding:120px 0; overflow:hidden;
+      background:linear-gradient(135deg,rgba(236,27,35,0.08),rgba(12,43,75,0.25));
+      border-top:1px solid rgba(236,27,35,0.12);
+      border-bottom:1px solid rgba(236,27,35,0.12);
+    }
+    .mycash-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .app-btns { display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+    .app-btn {
+      display:flex; align-items:center; gap:12px;
+      padding:12px 22px; border-radius:12px;
+      background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14);
+      transition:all 0.3s; cursor:pointer;
+    }
+    .app-btn:hover { background:rgba(236,27,35,0.15); border-color:rgba(236,27,35,0.4); transform:translateY(-3px); }
+    .app-btn i { font-size:1.8rem; }
+    .app-btn .app-txt .sub { font-size:0.62rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; }
+    .app-btn .app-txt .main { font-size:0.93rem; font-weight:700; }
+
+    /* Phone mockup */
+    .mycash-visual { display:flex; align-items:center; justify-content:center; position:relative; }
+    .phone-outer { position:relative; }
+    .phone-pulse {
+      position:absolute; border-radius:50%;
+      border:1px solid rgba(236,27,35,0.12);
+      animation:ring-expand 3s ease-out infinite;
+    }
+    .phone-pulse-1 { width:380px; height:380px; top:50%; left:50%; transform:translate(-50%,-50%); }
+    .phone-pulse-2 { width:480px; height:480px; top:50%; left:50%; transform:translate(-50%,-50%); animation-delay:1s; }
+    .phone-pulse-3 { width:580px; height:580px; top:50%; left:50%; transform:translate(-50%,-50%); animation-delay:2s; }
+    @keyframes ring-expand { 0%{opacity:0.8;} 100%{opacity:0;transform:translate(-50%,-50%) scale(1.15);} }
+
+    .phone-frame {
+      width:280px; height:540px; border-radius:36px;
+      background:linear-gradient(160deg,rgba(12,43,75,0.7),rgba(8,15,30,0.9));
+      border:2px solid rgba(236,27,35,0.4);
+      box-shadow:0 0 70px rgba(236,27,35,0.2),0 40px 80px rgba(0,0,0,0.5);
+      display:flex; flex-direction:column; align-items:center;
+      overflow:hidden; position:relative; padding:28px 20px;
+    }
+    .phone-notch { width:80px; height:6px; background:rgba(255,255,255,0.1); border-radius:3px; margin-bottom:24px; }
+    .phone-app-name {
+      font-family:'Space Grotesk',sans-serif; font-size:1.7rem; font-weight:800; color:var(--red); margin-bottom:24px;
+    }
+    .phone-items { display:flex; flex-direction:column; gap:10px; width:100%; }
+    .phone-item {
+      background:rgba(236,27,35,0.08); border:1px solid rgba(236,27,35,0.18);
+      border-radius:10px; padding:12px 16px;
+      display:flex; align-items:center; gap:10px;
+      font-size:0.8rem; color:var(--text);
+      transition:all 0.3s;
+    }
+    .phone-item i { color:var(--red); width:16px; }
+    .phone-bottom {
+      margin-top:auto; width:100%; text-align:center;
+      padding-top:20px; border-top:1px solid rgba(255,255,255,0.07);
+    }
+    .phone-status { font-size:0.72rem; color:var(--green); font-weight:600; letter-spacing:0.06em; }
+    .phone-status::before { content:'● '; }
+
+    /* ============================================================
+       WHY CHOOSE US
+    ============================================================ */
+    #why-us { padding:120px 0; }
+    .why-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+    .why-card { padding:36px; display:flex; gap:20px; align-items:flex-start; }
+    .why-icon {
+      flex-shrink:0; width:56px; height:56px; border-radius:14px;
+      background:rgba(236,27,35,0.1); border:1px solid rgba(236,27,35,0.25);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.3rem; color:var(--red); transition:all 0.3s;
+    }
+    .why-card:hover .why-icon { background:var(--red); color:#fff; box-shadow:0 0 22px rgba(236,27,35,0.5); }
+    .why-card h3 { font-size:1rem; font-weight:700; margin-bottom:8px; }
+    .why-card p { font-size:0.875rem; color:var(--text); line-height:1.7; }
+
+    /* ============================================================
+       STATS BANNER
+    ============================================================ */
+    #stats {
+      padding:80px 0;
+      background:linear-gradient(135deg,rgba(236,27,35,0.1),rgba(12,43,75,0.3));
+      border-top:1px solid rgba(236,27,35,0.12);
+      border-bottom:1px solid rgba(236,27,35,0.12);
+    }
+    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:32px; text-align:center; }
+    .stat-num {
+      font-family:'Space Grotesk',sans-serif; font-size:2.8rem; font-weight:800;
+      background:linear-gradient(135deg,var(--white),#FF8A8D);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .stat-label { font-size:0.8rem; color:var(--muted); margin-top:6px; text-transform:uppercase; letter-spacing:0.08em; }
+    .stat-divider { display:flex; align-items:center; justify-content:center; margin-top:8px; }
+    .stat-line { width:28px; height:2px; background:var(--red); border-radius:1px; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer { padding:80px 0 0; border-top:1px solid rgba(236,27,35,0.12); }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1.4fr; gap:48px; padding-bottom:60px; }
+
+    .footer-logo-img {
+      height:52px; margin-bottom:20px; width:auto;
+      filter:drop-shadow(0 0 10px rgba(236,27,35,0.4));
+    }
+    .footer-brand p { font-size:0.875rem; color:var(--text); line-height:1.7; max-width:280px; margin-bottom:20px; }
+    .footer-contact { display:flex; flex-direction:column; gap:10px; margin-bottom:20px; }
+    .footer-contact-row { display:flex; align-items:flex-start; gap:10px; font-size:0.835rem; color:var(--text); }
+    .footer-contact-row i { color:var(--red); width:14px; flex-shrink:0; margin-top:2px; }
+
+    .socials { display:flex; gap:10px; }
+    .soc-link {
+      width:38px; height:38px; border-radius:10px;
+      background:rgba(236,27,35,0.08); border:1px solid rgba(236,27,35,0.2);
+      display:flex; align-items:center; justify-content:center;
+      color:var(--text); font-size:0.88rem; transition:all 0.3s;
+    }
+    .soc-link:hover { background:var(--red); color:#fff; border-color:var(--red); transform:translateY(-3px); box-shadow:0 0 16px rgba(236,27,35,0.5); }
+
+    .footer-col h4 {
+      font-size:0.8rem; font-weight:700; letter-spacing:0.1em;
+      text-transform:uppercase; color:var(--red); margin-bottom:20px;
+    }
+    .footer-col ul { display:flex; flex-direction:column; gap:10px; }
+    .footer-col ul a { font-size:0.875rem; color:var(--text); transition:all 0.2s; }
+    .footer-col ul a:hover { color:var(--white); padding-left:6px; }
+
+    .newsletter-row { display:flex; gap:8px; margin-top:12px; }
+    .newsletter-row input {
+      flex:1; padding:10px 14px; border-radius:10px;
+      background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+      color:var(--white); font-size:0.83rem; outline:none;
+    }
+    .newsletter-row input:focus { border-color:rgba(236,27,35,0.4); }
+    .newsletter-row input::placeholder { color:var(--muted); }
+    .newsletter-row button {
+      padding:10px 16px; border-radius:10px; background:var(--red);
+      border:none; color:#fff; cursor:pointer; font-weight:700; font-size:0.8rem; transition:all 0.3s;
+    }
+    .newsletter-row button:hover { background:var(--red2); box-shadow:0 0 16px rgba(236,27,35,0.5); }
+
+    .footer-bottom {
+      border-top:1px solid rgba(255,255,255,0.06);
+      background:rgba(9,33,57,0.4);
+      padding:24px 0; text-align:center;
+      font-size:0.8rem; color:var(--muted);
+    }
+    .footer-bottom span { color:var(--red); }
+
+    /* ============================================================
+       REVEAL ANIMATIONS
+    ============================================================ */
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .reveal-delay-1 { transition-delay:0.1s; }
+    .reveal-delay-2 { transition-delay:0.2s; }
+    .reveal-delay-3 { transition-delay:0.3s; }
+
+    /* 3D tilt */
+    .tilt { transform-style:preserve-3d; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width:1024px) {
+      .hero-inner { grid-template-columns:1fr; gap:32px; }
+      .hero-globe { height:380px; }
+      .about-grid { grid-template-columns:1fr; gap:48px; }
+      .mycash-grid { grid-template-columns:1fr; gap:48px; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:768px) {
+      .topbar-links { display:none; }
+      .nav-links, .nav-cta { display:none; }
+      .mobile-toggle { display:block; }
+      .strip-grid { grid-template-columns:1fr; }
+      .pricing-grid { grid-template-columns:1fr; }
+      .pricing-card.featured { transform:none; }
+      .products-grid { grid-template-columns:repeat(2,1fr); }
+      .biz-grid { grid-template-columns:1fr; }
+      .why-grid { grid-template-columns:1fr; }
+      .stats-grid { grid-template-columns:repeat(2,1fr); }
+      .footer-grid { grid-template-columns:1fr; gap:28px; }
+      .section-inner { padding:0 20px; }
+    }
+    @media (max-width:480px) {
+      .hero-btns { flex-direction:column; }
+      .hero-stats { gap:20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<canvas id="particles"></canvas>
+
+<!-- ============================================================
+     TOPBAR
+============================================================ -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <i class="fas fa-map-marker-alt" style="margin-right:6px;"></i>
+      Amal Plaza, Bakaro Market, Mogadishu, Somalia
+    </div>
+    <div class="topbar-links">
+      <a href="tel:+252710000000"><i class="fas fa-phone" style="margin-right:5px;"></i>+252 71 000000</a>
+      <span>|</span>
+      <a href="mailto:info@amtelkom.com"><i class="fas fa-envelope" style="margin-right:5px;"></i>info@amtelkom.com</a>
+      <span>|</span>
+      <span><i class="fas fa-clock" style="margin-right:5px;"></i>Sat–Thu: 12:00 AM – 12:00 PM</span>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <a href="https://www.facebook.com/Amtelkom" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://twitter.com/amtelkom" target="_blank"><i class="fab fa-x-twitter"></i></a>
+      <a href="https://www.linkedin.com/company/amtelkom" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="https://amtelkom.com/img/amtelogo.png" alt="AMTEL Ltd Logo"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+      <span class="fallback">AMTEL</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li class="nav-dropdown">
+        <a href="#">Who We Are ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Career</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown">
+        <a href="#">Personal ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="#">Personal Products</a></li>
+          <li><a href="#">Pricing Plans</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown">
+        <a href="#">Business ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="#">Business Products</a></li>
+          <li><a href="#">My SMS API</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+
+    <a href="#" class="nav-cta">Get Connected</a>
+    <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <!-- Text -->
+    <div>
+      <div class="hero-badge"><span class="dot"></span>Somalia's Leading Telecom</div>
+      <h1 class="hero-h1">
+        Connecting<br/>
+        <span class="red-text">Somalia</span><br/>
+        to the World
+      </h1>
+      <p class="hero-sub">
+        Experience unparalleled mobile, data, and financial services tailored for you.
+        AMTEL — part of the Amal Group — delivers 4G, MyCash, cloud, and fibre broadband across all of Somalia.
+      </p>
+      <div class="hero-btns">
+        <a href="#personal-products" class="btn-red"><i class="fas fa-rocket"></i> Explore Services</a>
+        <a href="#about" class="btn-ghost"><i class="fas fa-info-circle"></i> Learn More</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">4G+</div><div class="label">Network</div></div>
+        <div class="hero-stat"><div class="num">1 SIM</div><div class="label">All Regions</div></div>
+        <div class="hero-stat"><div class="num">0</div><div class="label">Roaming Fees</div></div>
+        <div class="hero-stat"><div class="num">#1</div><div class="label">Cloud Provider</div></div>
+      </div>
+    </div>
+
+    <!-- 3D Globe -->
+    <div class="hero-globe">
+      <div class="globe-ring globe-ring-1"></div>
+      <div class="globe-ring globe-ring-2"></div>
+      <div class="globe-ring globe-ring-3"></div>
+      <canvas id="globe-canvas"></canvas>
+      <div class="orbit-dot orbit-dot-1"></div>
+      <div class="orbit-dot orbit-dot-2"></div>
+      <div class="orbit-dot orbit-dot-3"></div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span><div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURES STRIP
+============================================================ -->
+<section id="features-strip">
+  <div class="section-inner">
+    <div class="strip-grid">
+      <div class="glass-card strip-card reveal">
+        <div class="strip-icon"><i class="fas fa-network-wired"></i></div>
+        <div>
+          <div class="strip-title">Nationwide Network</div>
+          <div class="strip-text">Reliable and secure connectivity across every region of Somalia with one single SIM card — zero roaming charges.</div>
+        </div>
+      </div>
+      <div class="glass-card strip-card reveal reveal-delay-1">
+        <div class="strip-icon"><i class="fas fa-wallet"></i></div>
+        <div>
+          <div class="strip-title">Secure Mobile Money</div>
+          <div class="strip-text">Seamless and secure financial transactions with MyCash — Somalia's most trusted mobile money platform.</div>
+        </div>
+      </div>
+      <div class="glass-card strip-card reveal reveal-delay-2">
+        <div class="strip-icon"><i class="fas fa-bolt"></i></div>
+        <div>
+          <div class="strip-title">High-Speed 4G Internet</div>
+          <div class="strip-text">Fast and reliable 4G internet delivered to homes, businesses, and government entities nationwide.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+============================================================ -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div class="about-corner"></div>
+        <div class="about-corner-br"></div>
+        <img src="https://amtelkom.com/img/who we are .png" alt="About AMTEL" class="about-img-main"
+             onerror="this.style.background='rgba(12,43,75,0.5)';this.style.display='flex';" />
+        <img src="https://amtelkom.com/img/Mycash-about.png" alt="MyCash" class="about-img-float"
+             onerror="this.style.display='none'" />
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title">Helping You Achieve Seamless Communication</h2>
+        <div class="red-line"></div>
+        <p style="font-size:0.95rem;color:var(--text);line-height:1.75;margin-bottom:12px;">
+          At AMTEL Ltd, we are dedicated to providing top-quality telecommunications services to
+          individuals, businesses, and government entities across Somalia.
+        </p>
+        <p style="font-size:0.95rem;color:var(--text);line-height:1.75;">
+          With a focus on innovation and customer satisfaction, we deliver reliable solutions that
+          empower communities and connect the nation. Our services include mobile voice and data,
+          fixed voice and data, messaging, mobile money (MyCash), cloud solutions, and broadband internet.
+          We are committed to enhancing connectivity, enabling progress, and making communication seamless and accessible.
+        </p>
+        <ul class="about-checks">
+          <li class="about-check"><i class="fas fa-check-circle"></i> Nationwide Network Coverage</li>
+          <li class="about-check"><i class="fas fa-check-circle"></i> Secure Mobile Money — MyCash</li>
+          <li class="about-check"><i class="fas fa-check-circle"></i> Affordable Services for All</li>
+          <li class="about-check"><i class="fas fa-check-circle"></i> Innovative Cloud Solutions</li>
+          <li class="about-check"><i class="fas fa-check-circle"></i> Somalia's First Cloud Provider</li>
+        </ul>
+        <div class="about-cta-row">
+          <a href="#" class="btn-red">Read More</a>
+          <div class="about-phone">
+            <div class="ph-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <div style="font-size:0.7rem;color:var(--muted);margin-bottom:2px;text-transform:uppercase;letter-spacing:0.06em;">Call Us Now</div>
+              <div>+252 71 000000</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRICING
+============================================================ -->
+<section id="pricing">
+  <div class="section-inner">
+    <div class="section-head center">
+      <div class="section-label">Pricing Plans</div>
+      <h2 class="section-title">Choose Your Bulaal Package</h2>
+      <div class="red-line center"></div>
+      <p class="section-sub">Enjoy high-speed 4G internet, unlimited calls, and SMS at affordable rates. Pick the plan that works for you!</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal tilt">
+        <div class="plan-name">Bulaal Lite</div>
+        <div class="plan-price"><span class="dollar">$</span><span class="amount">0.25</span><span class="period">/ 18 Hours</span></div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li class="plan-feature"><i class="fas fa-infinity"></i> <strong>Unlimited</strong>&nbsp;Data</li>
+          <li class="plan-feature"><i class="fas fa-phone"></i> <strong>Unlimited</strong>&nbsp;Voice</li>
+          <li class="plan-feature"><i class="fas fa-sms"></i> <strong>Unlimited</strong>&nbsp;SMS</li>
+        </ul>
+        <a href="#" class="btn-ghost" style="width:100%;justify-content:center;">Subscribe Now</a>
+      </div>
+      <div class="pricing-card featured reveal reveal-delay-1 tilt">
+        <div class="popular-tag">POPULAR</div>
+        <div class="plan-name" style="margin-top:20px;">Bulaal Standard</div>
+        <div class="plan-price"><span class="dollar">$</span><span class="amount">0.50</span><span class="period">/ 36 Hours</span></div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li class="plan-feature"><i class="fas fa-infinity"></i> <strong>Unlimited</strong>&nbsp;Data</li>
+          <li class="plan-feature"><i class="fas fa-phone"></i> <strong>Unlimited</strong>&nbsp;Voice</li>
+          <li class="plan-feature"><i class="fas fa-sms"></i> <strong>Unlimited</strong>&nbsp;SMS</li>
+        </ul>
+        <a href="#" class="btn-red" style="width:100%;justify-content:center;">Subscribe Now</a>
+      </div>
+      <div class="pricing-card reveal reveal-delay-2 tilt">
+        <div class="plan-name">Bulaal Plus</div>
+        <div class="plan-price"><span class="dollar">$</span><span class="amount">1</span><span class="period">/ 3 Days</span></div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li class="plan-feature"><i class="fas fa-infinity"></i> <strong>Unlimited</strong>&nbsp;Data</li>
+          <li class="plan-feature"><i class="fas fa-phone"></i> <strong>Unlimited</strong>&nbsp;Voice</li>
+          <li class="plan-feature"><i class="fas fa-sms"></i> <strong>Unlimited</strong>&nbsp;SMS</li>
+        </ul>
+        <a href="#" class="btn-ghost" style="width:100%;justify-content:center;">Subscribe Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PERSONAL PRODUCTS
+============================================================ -->
+<section id="personal-products">
+  <div class="section-inner">
+    <div class="section-head center">
+      <div class="section-label">Personal</div>
+      <h2 class="section-title">Our Customers' Favourite Personal Products</h2>
+      <div class="red-line center"></div>
+      <p class="section-sub">Here are some of our customers' favourite personal products &amp; services.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal tilt"><div class="prod-icon"><i class="fas fa-phone-volume"></i></div><div class="prod-name">Voice Calls</div></div>
+      <div class="product-card reveal reveal-delay-1 tilt"><div class="prod-icon"><i class="fas fa-comment-dots"></i></div><div class="prod-name">SMS</div></div>
+      <div class="product-card reveal reveal-delay-2 tilt"><div class="prod-icon"><i class="fas fa-wallet"></i></div><div class="prod-name">MyCash</div></div>
+      <div class="product-card reveal reveal-delay-3 tilt"><div class="prod-icon"><i class="fas fa-wifi"></i></div><div class="prod-name">4G Internet</div></div>
+      <div class="product-card reveal tilt"><div class="prod-icon"><i class="fas fa-network-wired"></i></div><div class="prod-name">Fiber Internet</div></div>
+      <div class="product-card reveal reveal-delay-1 tilt"><div class="prod-icon"><i class="fas fa-globe"></i></div><div class="prod-name">Roaming</div></div>
+      <div class="product-card reveal reveal-delay-2 tilt"><div class="prod-icon"><i class="fas fa-box-open"></i></div><div class="prod-name">Bulaal Packages</div></div>
+      <div class="product-card reveal reveal-delay-3 tilt"><div class="prod-icon"><i class="fas fa-cloud"></i></div><div class="prod-name">Cloud Services</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BUSINESS PRODUCTS
+============================================================ -->
+<section id="business-products">
+  <div class="section-inner">
+    <div class="section-head center">
+      <div class="section-label">Business</div>
+      <h2 class="section-title">Our Customers' Favourite Business Products</h2>
+      <div class="red-line center"></div>
+      <p class="section-sub">Grow your business and engage your customers through our advanced enterprise solutions.</p>
+    </div>
+    <div class="biz-grid">
+      <div class="glass-card biz-card reveal tilt">
+        <div class="biz-icon"><i class="fas fa-paper-plane"></i></div>
+        <h3>My SMS API</h3>
+        <p>Enable your organization to create and send marketing SMS campaigns seamlessly while integrating and collaborating through our advanced messaging API.</p>
+      </div>
+      <div class="glass-card biz-card reveal reveal-delay-1 tilt">
+        <div class="biz-icon"><i class="fas fa-tachometer-alt"></i></div>
+        <h3>High-Speed Enterprise Internet</h3>
+        <p>Blazing-fast, secure, and dependable internet tailored for large organizations and institutions across Somalia.</p>
+      </div>
+      <div class="glass-card biz-card reveal tilt">
+        <div class="biz-icon"><i class="fas fa-headset"></i></div>
+        <h3>IVR Solutions</h3>
+        <p>Effortless Customer Support with IVR Solutions for Call Centers. Automate and scale your customer communication effortlessly.</p>
+      </div>
+      <div class="glass-card biz-card reveal reveal-delay-1 tilt">
+        <div class="biz-icon"><i class="fas fa-hashtag"></i></div>
+        <h3>USSD Short Codes</h3>
+        <p>Enhance customer engagement and connect with your global audience using unique short codes tailored for your business.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MYCASH
+============================================================ -->
+<section id="mycash">
+  <div class="section-inner">
+    <div class="mycash-grid">
+      <div class="reveal">
+        <div class="section-label">MyCash</div>
+        <h2 class="section-title">Empowering Lives, One Connection at a Time</h2>
+        <div class="red-line"></div>
+        <p style="font-size:0.95rem;color:var(--text);line-height:1.75;margin-bottom:8px;">
+          With AMTEL's innovative MyCash solutions, connect, communicate, and thrive.
+          Send money, pay bills, and manage your finances — all from your phone.
+        </p>
+        <p style="font-size:0.95rem;color:var(--text);line-height:1.75;">
+          MyCash is Somalia's most trusted mobile money platform — safe, fast, and available
+          everywhere AMTEL's network reaches.
+        </p>
+        <div class="app-btns">
+          <a href="https://play.google.com/store/apps/details?id=com.amtel.mycash.subscriber.live" target="_blank" class="app-btn">
+            <i class="fab fa-google-play" style="color:var(--red);"></i>
+            <div class="app-txt"><div class="sub">Get it on</div><div class="main">Google Play</div></div>
+          </a>
+          <a href="https://apps.apple.com/pl/app/mycash-subscriber/id1500234077" target="_blank" class="app-btn">
+            <i class="fab fa-apple" style="color:var(--white);"></i>
+            <div class="app-txt"><div class="sub">Download on the</div><div class="main">App Store</div></div>
+          </a>
+        </div>
+      </div>
+      <div class="mycash-visual reveal reveal-delay-1">
+        <div class="phone-outer">
+          <div class="phone-pulse phone-pulse-1"></div>
+          <div class="phone-pulse phone-pulse-2"></div>
+          <div class="phone-pulse phone-pulse-3"></div>
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-app-name">MyCash</div>
+            <div class="phone-items">
+              <div class="phone-item"><i class="fas fa-paper-plane"></i>Send Money</div>
+              <div class="phone-item"><i class="fas fa-file-invoice-dollar"></i>Pay Bills</div>
+              <div class="phone-item"><i class="fas fa-mobile-alt"></i>Buy Airtime</div>
+              <div class="phone-item"><i class="fas fa-history"></i>Transaction History</div>
+              <div class="phone-item"><i class="fas fa-shield-alt"></i>Secure &amp; Encrypted</div>
+            </div>
+            <div class="phone-bottom">
+              <div class="phone-status">Active &amp; Secure</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY CHOOSE US
+============================================================ -->
+<section id="why-us">
+  <div class="section-inner">
+    <div class="section-head center">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">AMTEL: Revolutionizing Telecommunications in Somalia</h2>
+      <div class="red-line center"></div>
+      <p class="section-sub">
+        AMTEL is the only telecommunications provider in Somalia offering seamless connectivity
+        across all Somali regions with a single SIM card. No roaming charges — just reliable
+        service wherever you go.
+      </p>
+    </div>
+    <div class="why-grid">
+      <div class="glass-card why-card reveal tilt">
+        <div class="why-icon"><i class="fas fa-sim-card"></i></div>
+        <div>
+          <h3>Nationwide SIM Coverage</h3>
+          <p>One SIM card for all Somali regions without roaming costs. Stay connected from Mogadishu to Puntland and everywhere in between.</p>
+        </div>
+      </div>
+      <div class="glass-card why-card reveal reveal-delay-1 tilt">
+        <div class="why-icon"><i class="fas fa-lock"></i></div>
+        <div>
+          <h3>Secure Mobile Money</h3>
+          <p>Our MyCash service ensures safe and seamless financial transactions. Bank-level security for every transfer and payment you make.</p>
+        </div>
+      </div>
+      <div class="glass-card why-card reveal tilt">
+        <div class="why-icon"><i class="fas fa-tags"></i></div>
+        <div>
+          <h3>Affordable Services</h3>
+          <p>Affordable pricing plans for voice, data, and cloud services — designed for individuals, families, and businesses of all sizes.</p>
+        </div>
+      </div>
+      <div class="glass-card why-card reveal reveal-delay-1 tilt">
+        <div class="why-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+        <div>
+          <h3>Somalia's First Cloud Provider</h3>
+          <p>Leading the way in cloud solutions for businesses and individuals. Scalable, secure, and always-available cloud infrastructure.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS BANNER
+============================================================ -->
+<section id="stats">
+  <div class="section-inner">
+    <div class="stats-grid">
+      <div class="reveal">
+        <div class="stat-num">4G+</div>
+        <div class="stat-divider"><div class="stat-line"></div></div>
+        <div class="stat-label">Network Technology</div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="stat-num">All Regions</div>
+        <div class="stat-divider"><div class="stat-line"></div></div>
+        <div class="stat-label">National Coverage</div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="stat-num">#1</div>
+        <div class="stat-divider"><div class="stat-line"></div></div>
+        <div class="stat-label">Cloud Provider in Somalia</div>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <div class="stat-num">1 SIM</div>
+        <div class="stat-divider"><div class="stat-line"></div></div>
+        <div class="stat-label">Zero Roaming Fees</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="section-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="https://amtelkom.com/img/amtelogo.png" alt="AMTEL Ltd Logo" class="footer-logo-img"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+        <span style="display:none;font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:800;color:var(--red);margin-bottom:16px;display:none;">AMTEL</span>
+        <p>AMTEL Ltd is a leading telecommunications company in Somalia, providing mobile voice, data, 4G services, MyCash mobile money, and broadband internet as part of the Amal Group.</p>
+        <div class="footer-contact">
+          <div class="footer-contact-row"><i class="fas fa-map-marker-alt"></i>Amal Plaza, Bakaro Market, Mogadishu, Somalia</div>
+          <div class="footer-contact-row"><i class="fas fa-phone"></i>+252 71 000000</div>
+          <div class="footer-contact-row"><i class="fas fa-envelope"></i>info@amtelkom.com</div>
+          <div class="footer-contact-row"><i class="fas fa-clock"></i>Sat–Thu: 12:00 AM – 12:00 PM</div>
+        </div>
+        <div class="socials">
+          <a href="https://twitter.com/amtelkom" target="_blank" class="soc-link"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://www.facebook.com/Amtelkom" target="_blank" class="soc-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.youtube.com/@amtelkom" target="_blank" class="soc-link"><i class="fab fa-youtube"></i></a>
+          <a href="https://www.linkedin.com/company/amtelkom" target="_blank" class="soc-link"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://www.instagram.com/amtelkom" target="_blank" class="soc-link"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Our Services</a></li>
+          <li><a href="#">Pricing Plans</a></li>
+          <li><a href="#">Support</a></li>
+          <li><a href="#">Career</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Links</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">MyCash</a></li>
+          <li><a href="#">Business Products</a></li>
+          <li><a href="#">Personal Products</a></li>
+          <li><a href="#">Get In Touch</a></li>
+          <li><a href="#">My SMS API</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p style="font-size:0.85rem;color:var(--text);line-height:1.65;margin-bottom:4px;">Stay updated with AMTEL's latest offers, network updates, and product launches.</p>
+        <div class="newsletter-row">
+          <input type="email" placeholder="Your email address" />
+          <button>Sign Up</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 <span>Amtelkom.com</span>, All Rights Reserved. Designed &amp; Built by <span>AMTEL Ltd</span></p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+/* ---- PARTICLES ---- */
+(function(){
+  const c=document.getElementById('particles'), ctx=c.getContext('2d');
+  let W,H,pts;
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  function init(){
+    const n=Math.min(Math.floor(W*H/9500),110);
+    pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:Math.random()*1.4+.4,a:Math.random()*.35+.06}));
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach((p,i)=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(236,27,35,${p.a})`;ctx.fill();
+      for(let j=i+1;j<pts.length;j++){
+        const q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<130){
+          ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+          ctx.strokeStyle=`rgba(236,27,35,${(1-d/130)*.12})`;ctx.lineWidth=.6;ctx.stroke();
+        }
+      }
+    });
+    requestAnimationFrame(draw);
+  }
+  resize();window.addEventListener('resize',()=>{resize();init();});init();draw();
+})();
+
+/* ---- THREE.JS GLOBE ---- */
+(function(){
+  const canvas=document.getElementById('globe-canvas');
+  if(!canvas||typeof THREE==='undefined')return;
+  const parent=canvas.parentElement;
+  const W=parent.clientWidth,H=parent.clientHeight;
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(W,H);
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(60,W/H,.1,100);
+  camera.position.z=3.0;
+
+  /* Lights */
+  scene.add(new THREE.AmbientLight(0xffffff,.3));
+  const pl=new THREE.PointLight(0xEC1B23,3,12);
+  pl.position.set(3,3,3);scene.add(pl);
+  const pl2=new THREE.PointLight(0x00A859,1.5,10);
+  pl2.position.set(-3,-2,2);scene.add(pl2);
+
+  /* Globe texture — dot grid */
+  const ts=512,dc=document.createElement('canvas');
+  dc.width=ts;dc.height=ts;const dt=dc.getContext('2d');
+  dt.fillStyle='#080F1E';dt.fillRect(0,0,ts,ts);
+  const sp=16;
+  for(let x=0;x<ts;x+=sp){
+    for(let y=0;y<ts;y+=sp){
+      const nx=x/ts,ny=y/ts;
+      /* rough ocean mask */
+      const ocean=(nx>.04&&nx<.26&&ny>.22&&ny<.78)||(nx>.5&&nx<.7&&ny>.04&&ny<.48);
+      if(!ocean){
+        const jx=Math.random()*4,jy=Math.random()*4;
+        const alpha=.45+Math.random()*.55;
+        const bright=Math.random()>.85;
+        dt.beginPath();dt.arc(x+jx,y+jy,bright?3:1.5,0,Math.PI*2);
+        dt.fillStyle=bright?`rgba(236,27,35,${alpha})`:`rgba(255,${Math.floor(180+Math.random()*75)},${Math.floor(180+Math.random()*75)},${alpha*.6})`;
+        dt.fill();
+      }
+    }
+  }
+  const tex=new THREE.CanvasTexture(dc);
+  const geo=new THREE.SphereGeometry(1,56,56);
+  const mat=new THREE.MeshPhongMaterial({map:tex,transparent:true,opacity:.92,emissive:new THREE.Color(0x1a0000),emissiveIntensity:.4,shininess:60});
+  const globe=new THREE.Mesh(geo,mat);scene.add(globe);
+
+  /* Atmosphere */
+  const ag=new THREE.SphereGeometry(1.07,48,48);
+  scene.add(new THREE.Mesh(ag,new THREE.MeshPhongMaterial({color:0xEC1B23,transparent:true,opacity:.07,side:THREE.FrontSide})));
+  const ag2=new THREE.SphereGeometry(1.14,48,48);
+  scene.add(new THREE.Mesh(ag2,new THREE.MeshPhongMaterial({color:0x0C2B4B,transparent:true,opacity:.08,side:THREE.FrontSide})));
+
+  /* Arc helper */
+  function pt(lat,lon,r){
+    const phi=(90-lat)*Math.PI/180,theta=(lon+180)*Math.PI/180;
+    return new THREE.Vector3(-r*Math.sin(phi)*Math.cos(theta),r*Math.cos(phi),r*Math.sin(phi)*Math.sin(theta));
+  }
+  function arc(lat1,lon1,lat2,lon2,col){
+    const p1=pt(lat1,lon1,1.01),p2=pt(lat2,lon2,1.01);
+    const mid=p1.clone().add(p2).normalize().multiplyScalar(1.35);
+    const curve=new THREE.QuadraticBezierCurve3(p1,mid,p2);
+    const pts=curve.getPoints(50);
+    const g=new THREE.BufferGeometry().setFromPoints(pts);
+    scene.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:.55})));
+    [p1,p2].forEach(pos=>{
+      const ng=new THREE.SphereGeometry(.028,8,8);
+      const nm=new THREE.MeshBasicMaterial({color:col});
+      const n=new THREE.Mesh(ng,nm);n.position.copy(pos);scene.add(n);
+    });
+  }
+
+  /* Connections from Mogadishu (2°N, 45°E) */
+  arc(2,45,51.5,-0.1,0xEC1B23);   // → London
+  arc(2,45,1.3,103.8,0xff5a5f);   // → Singapore
+  arc(2,45,25.2,55.3,0xEC1B23);   // → Dubai
+  arc(2,45,-1.3,36.8,0x00A859);   // → Nairobi
+  arc(2,45,30,31,0xff8a8d);        // → Cairo
+  arc(2,45,40.7,-74,0xCC1520);    // → New York
+  arc(11.6,43.1,2,45,0x00A859);   // Djibouti →
+  arc(9.0,42.1,2,45,0xEC1B23);    // Puntland →
+
+  let f=0;
+  function animate(){
+    requestAnimationFrame(animate);f++;
+    globe.rotation.y+=.0014;
+    pl.position.x=Math.sin(f*.005)*4;pl.position.z=Math.cos(f*.005)*4;
+    renderer.render(scene,camera);
+  }
+  animate();
+
+  window.addEventListener('resize',()=>{
+    const nW=parent.clientWidth,nH=parent.clientHeight;
+    camera.aspect=nW/nH;camera.updateProjectionMatrix();renderer.setSize(nW,nH);
+  });
+})();
+
+/* ---- SCROLL REVEAL ---- */
+(function(){
+  const els=document.querySelectorAll('.reveal');
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
+  }),{threshold:.1});
+  els.forEach(el=>obs.observe(el));
+})();
+
+/* ---- 3D TILT ---- */
+(function(){
+  document.querySelectorAll('.tilt').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect();
+      const dx=(e.clientX-r.left-r.width/2)/(r.width/2);
+      const dy=(e.clientY-r.top-r.height/2)/(r.height/2);
+      card.style.transform=`perspective(900px) rotateX(${-dy*5}deg) rotateY(${dx*5}deg) translateY(-6px)`;
+    });
+    card.addEventListener('mouseleave',()=>card.style.transform='');
+  });
+})();
+
+/* ---- NAVBAR SCROLL ---- */
+(function(){
+  const nav=document.getElementById('navbar');
+  window.addEventListener('scroll',()=>{
+    nav.style.background=window.scrollY>50?'rgba(8,15,30,0.97)':'rgba(8,15,30,0.88)';
+  });
+})();
+
+/* ---- MOBILE MENU ---- */
+(function(){
+  const btn=document.querySelector('.mobile-toggle');
+  const links=document.querySelector('.nav-links');
+  if(!btn)return;let open=false;
+  btn.addEventListener('click',()=>{
+    open=!open;
+    if(open){
+      links.style.cssText='display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:rgba(8,15,30,0.98);padding:16px 24px;gap:4px;border-bottom:1px solid rgba(236,27,35,0.2);backdrop-filter:blur(20px);z-index:999;';
+      btn.innerHTML='<i class="fas fa-times"></i>';
+    } else {
+      links.style.cssText='';
+      btn.innerHTML='<i class="fas fa-bars"></i>';
+    }
+  });
+})();
+</script>
+</body>
+</html>
