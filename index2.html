@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AMTEL Ltd — Somalia's Leading Telecommunications</title>
+<meta name="description" content="AMTEL Ltd — Somalia's #1 telecom. 4G, MyCash, Cloud, Fibre Broadband."/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{
+  --red:#EC1B23;--red2:#FF3B42;--navy:#0C2B4B;
+  --bg:#04080F;--bg2:#060C18;--green:#00A859;
+  --white:#fff;--text:rgba(255,255,255,.82);--muted:rgba(255,255,255,.42);
+  --glass:rgba(6,14,30,.6);--r:14px;--rl:22px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;line-height:1.6;}
+a{text-decoration:none;color:inherit;}ul{list-style:none;}img{max-width:100%;display:block;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px;}
+
+/* TOPBAR */
+.topbar{background:var(--red);padding:6px 0;font-size:.76rem;font-weight:500;position:relative;z-index:100;}
+.tbi{max-width:1280px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.tlinks{display:flex;gap:18px;align-items:center;}
+.tsoc{display:flex;gap:12px;}
+.tsoc a,.tlinks a{color:rgba(255,255,255,.9);opacity:.9;transition:opacity .2s;}
+.tsoc a:hover,.tlinks a:hover{opacity:1;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:1000;
+  backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
+  background:rgba(4,8,15,.92);border-bottom:1px solid rgba(236,27,35,.2);}
+.nav-in{max-width:1280px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:72px;}
+.nlogo img{height:50px;filter:drop-shadow(0 0 14px rgba(236,27,35,.55));transition:filter .3s;}
+.nlogo img:hover{filter:drop-shadow(0 0 26px rgba(236,27,35,.9));}
+.nlogo .fb{display:none;font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:800;
+  background:linear-gradient(135deg,var(--red),var(--red2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nlinks{display:flex;gap:2px;align-items:center;}
+.nlinks a{padding:7px 13px;border-radius:8px;font-size:.85rem;font-weight:500;color:var(--text);transition:all .2s;}
+.nlinks a:hover{background:rgba(236,27,35,.1);color:var(--white);}
+.ndd{position:relative;}
+.ndd .dm{display:none;position:absolute;top:calc(100% + 8px);left:0;
+  background:rgba(4,10,22,.98);border:1px solid rgba(236,27,35,.2);
+  border-radius:var(--r);min-width:180px;padding:6px;backdrop-filter:blur(20px);
+  box-shadow:0 24px 64px rgba(0,0,0,.65);}
+.ndd:hover .dm{display:block;}
+.dm a{display:block;padding:9px 12px;border-radius:8px;font-size:.83rem;color:var(--text);transition:all .2s;}
+.dm a:hover{background:rgba(236,27,35,.1);color:var(--white);}
+.ncta{padding:9px 22px;border-radius:10px;background:var(--red);color:#fff;font-size:.85rem;font-weight:700;
+  box-shadow:0 0 28px rgba(236,27,35,.45);transition:all .3s;cursor:pointer;border:1px solid rgba(255,255,255,.08);}
+.ncta:hover{background:var(--red2);box-shadow:0 0 48px rgba(236,27,35,.7);transform:translateY(-2px);}
+.mob-toggle{display:none;background:none;border:none;color:var(--white);font-size:1.3rem;cursor:pointer;}
+
+/* HERO */
+#hero{position:relative;min-height:calc(100vh - 108px);display:flex;align-items:center;overflow:hidden;
+  background:radial-gradient(ellipse at 70% 50%,rgba(12,43,75,.35) 0%,transparent 65%);}
+#globe-canvas{position:absolute;right:-4%;top:50%;transform:translateY(-50%);
+  width:55%;max-width:720px;height:100%;pointer-events:none;}
+
+/* aurora streaks */
+.aurora{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.aurora-line{position:absolute;width:1px;
+  background:linear-gradient(180deg,transparent,rgba(236,27,35,.18),rgba(0,168,89,.12),transparent);
+  animation:fall 6s linear infinite;opacity:0;}
+@keyframes fall{0%{top:-10%;opacity:0;}10%{opacity:1;}90%{opacity:.5;}100%{top:110%;opacity:0;}}
+
+.hero-in{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:60px 28px;width:100%;}
+.hero-left{max-width:580px;}
+
+.live-chip{display:inline-flex;align-items:center;gap:7px;padding:5px 14px 5px 8px;
+  border-radius:100px;background:rgba(236,27,35,.08);border:1px solid rgba(236,27,35,.3);
+  font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red2);margin-bottom:24px;}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0;
+  box-shadow:0 0 0 0 rgba(236,27,35,.7);animation:ping 2s infinite;}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(236,27,35,.7);}70%{box-shadow:0 0 0 8px rgba(236,27,35,0);}100%{box-shadow:0 0 0 0 rgba(236,27,35,0);}}
+
+h1.hero-h{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.4rem,4.5vw,4rem);
+  font-weight:800;line-height:1.06;letter-spacing:-.03em;margin-bottom:24px;}
+h1.hero-h em{font-style:normal;
+  background:linear-gradient(135deg,var(--red) 20%,#FF8C8F 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:.97rem;color:var(--text);line-height:1.8;max-width:460px;margin-bottom:38px;}
+
+.hbtns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px;}
+.btn-r{padding:13px 30px;border-radius:11px;background:var(--red);color:#fff;
+  font-weight:700;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:9px;
+  box-shadow:0 0 32px rgba(236,27,35,.5),0 8px 28px rgba(0,0,0,.3);
+  border:1px solid rgba(255,255,255,.1);transition:all .3s;}
+.btn-r:hover{background:var(--red2);transform:translateY(-3px);box-shadow:0 0 56px rgba(236,27,35,.75);}
+.btn-o{padding:13px 30px;border-radius:11px;color:#fff;background:rgba(236,27,35,.09);
+  border:1px solid rgba(236,27,35,.28);font-weight:700;font-size:.9rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:9px;backdrop-filter:blur(8px);transition:all .3s;}
+.btn-o:hover{background:rgba(236,27,35,.18);transform:translateY(-3px);border-color:rgba(236,27,35,.55);}
+
+.hstats{display:flex;gap:36px;flex-wrap:wrap;}
+.hs-sep{width:1px;background:rgba(255,255,255,.1);align-self:stretch;}
+.hs .v{font-family:'Space Grotesk',sans-serif;font-size:1.9rem;font-weight:800;
+  background:linear-gradient(135deg,#fff,#FF9A9E);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hs .l{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-top:2px;}
+
+/* GLOBE DATA CHIPS (overlay on globe) */
+.globe-chips{position:absolute;right:2%;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:10px;z-index:3;pointer-events:none;}
+.gchip{background:rgba(4,10,22,.75);border:1px solid rgba(236,27,35,.3);
+  border-radius:10px;padding:8px 14px;font-size:.68rem;font-weight:700;
+  display:flex;align-items:center;gap:7px;backdrop-filter:blur(12px);
+  letter-spacing:.06em;text-transform:uppercase;animation:chipbob 3s ease-in-out infinite;}
+.gchip:nth-child(2){animation-delay:1s;}
+.gchip:nth-child(3){animation-delay:2s;}
+@keyframes chipbob{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
+.gchip .dot{width:7px;height:7px;border-radius:50%;}
+.dot-r{background:var(--red);box-shadow:0 0 8px rgba(236,27,35,.9);}
+.dot-g{background:var(--green);box-shadow:0 0 8px rgba(0,168,89,.9);}
+.dot-w{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.6);}
+
+/* GLASS CARD */
+.gc{background:var(--glass);border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--rl);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  transition:all .4s cubic-bezier(.23,1,.32,1);overflow:hidden;position:relative;}
+.gc::before{content:'';position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(circle at 50% 0%,rgba(236,27,35,.07),transparent 60%);opacity:0;transition:opacity .35s;}
+.gc:hover::before{opacity:1;}
+.gc:hover{border-color:rgba(236,27,35,.35);box-shadow:0 0 0 1px rgba(236,27,35,.08),0 24px 64px rgba(0,0,0,.4);transform:translateY(-6px);}
+
+/* SECTION LABELS */
+section{position:relative;z-index:1;}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px;}
+.slabel{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:10px;}
+.slabel::before{content:'';display:block;width:18px;height:2px;background:var(--red);}
+.stitle{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);
+  font-weight:700;line-height:1.2;margin-bottom:14px;letter-spacing:-.02em;}
+.ssub{font-size:.93rem;color:var(--text);max-width:540px;line-height:1.78;}
+.sh{margin-bottom:56px;}
+.sh.c{text-align:center;}
+.sh.c .ssub{margin:0 auto;}
+.sh.c .slabel{justify-content:center;}
+.sh.c .slabel::before{display:none;}
+.sh.c .slabel::after{content:'';display:block;width:18px;height:2px;background:var(--red);}
+.redbar{height:3px;width:44px;background:var(--red);border-radius:2px;margin:16px 0;}
+.redbar.c{margin:16px auto;}
+
+/* SERVICES STRIP */
+#services{padding:80px 0;border-top:1px solid rgba(236,27,35,.1);}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.svc{padding:32px 26px;display:flex;align-items:flex-start;gap:18px;}
+.sico{flex-shrink:0;width:56px;height:56px;border-radius:14px;
+  background:rgba(236,27,35,.08);border:1px solid rgba(236,27,35,.22);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--red);transition:all .3s;}
+.svc:hover .sico{background:var(--red);color:#fff;box-shadow:0 0 22px rgba(236,27,35,.55);}
+.stit{font-size:.95rem;font-weight:700;margin-bottom:7px;}
+.sdesc{font-size:.83rem;color:var(--text);line-height:1.65;}
+
+/* ABOUT */
+#about{padding:120px 0;}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.aimg-wrap{position:relative;}
+.acorner{position:absolute;z-index:2;}
+.acorner.tl{top:-16px;left:-16px;width:52px;height:52px;border-top:3px solid var(--red);border-left:3px solid var(--red);border-radius:4px 0 0 0;}
+.acorner.br{bottom:-16px;right:-16px;width:52px;height:52px;border-bottom:3px solid var(--green);border-right:3px solid var(--green);border-radius:0 0 4px 0;}
+.aimg{border-radius:var(--rl);width:100%;object-fit:cover;height:400px;
+  border:1px solid rgba(236,27,35,.2);box-shadow:0 0 60px rgba(236,27,35,.08),0 40px 80px rgba(0,0,0,.4);}
+.aimg2{position:absolute;bottom:-28px;right:-28px;width:44%;height:160px;
+  border-radius:var(--r);object-fit:cover;border:2px solid rgba(236,27,35,.35);box-shadow:0 20px 50px rgba(0,0,0,.45);}
+.checks{display:flex;flex-direction:column;gap:13px;margin:26px 0;}
+.ck{display:flex;align-items:center;gap:11px;font-size:.9rem;color:var(--text);}
+.ck i{color:var(--green);font-size:.95rem;flex-shrink:0;}
+.abrow{display:flex;align-items:center;gap:18px;margin-top:28px;flex-wrap:wrap;}
+.abph{display:flex;align-items:center;gap:11px;font-size:.9rem;font-weight:600;}
+.abph .ico{width:40px;height:40px;border-radius:50%;
+  background:rgba(236,27,35,.1);border:1px solid rgba(236,27,35,.28);
+  display:flex;align-items:center;justify-content:center;color:var(--red);}
+
+/* PRICING */
+#pricing{padding:120px 0;background:linear-gradient(180deg,transparent,rgba(12,43,75,.12),transparent);}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.pc{padding:40px 28px;text-align:center;cursor:pointer;position:relative;}
+.pc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:0;transition:opacity .3s;}
+.pc:hover::after{opacity:1;}
+.pc.pop{background:linear-gradient(160deg,rgba(236,27,35,.18),rgba(12,43,75,.45));
+  border-color:rgba(236,27,35,.5);box-shadow:0 0 60px rgba(236,27,35,.22);transform:scale(1.04);}
+.pc.pop:hover{transform:scale(1.04) translateY(-10px);}
+.ptag{position:absolute;top:0;left:50%;transform:translateX(-50%);
+  background:var(--red);color:#fff;font-size:.65rem;font-weight:800;letter-spacing:.1em;
+  padding:4px 20px;border-radius:0 0 10px 10px;}
+.pnm{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:18px;}
+.pamt{margin:18px 0;}
+.pdol{font-size:1.2rem;font-weight:700;vertical-align:top;margin-top:6px;display:inline-block;color:var(--red);}
+.pnum{font-family:'Space Grotesk',sans-serif;font-size:3.4rem;font-weight:800;line-height:1;
+  background:linear-gradient(135deg,#fff,#FF9A9E);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.pper{font-size:.82rem;color:var(--muted);margin-left:3px;}
+.pdiv{height:1px;background:rgba(255,255,255,.07);margin:22px 0;}
+.pfs{display:flex;flex-direction:column;gap:12px;margin-bottom:28px;}
+.pf{display:flex;align-items:center;gap:9px;font-size:.87rem;color:var(--text);}
+.pf i{color:var(--green);}
+
+/* PERSONAL */
+#personal{padding:120px 0;}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.prod{padding:28px 16px;text-align:center;
+  background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--r);cursor:pointer;transition:all .35s cubic-bezier(.23,1,.32,1);position:relative;overflow:hidden;}
+.prod::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(236,27,35,.1),transparent 65%);opacity:0;transition:opacity .3s;}
+.prod:hover::before{opacity:1;}
+.prod:hover{border-color:rgba(236,27,35,.4);transform:translateY(-7px);
+  box-shadow:0 0 36px rgba(236,27,35,.1),0 18px 44px rgba(0,0,0,.3);}
+.pico2{width:54px;height:54px;border-radius:50%;margin:0 auto 14px;
+  background:rgba(236,27,35,.08);border:1px solid rgba(236,27,35,.22);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--red);transition:all .3s;}
+.prod:hover .pico2{background:var(--red);color:#fff;box-shadow:0 0 18px rgba(236,27,35,.55);}
+.pnm2{font-size:.84rem;font-weight:600;}
+
+/* BUSINESS */
+#business{padding:120px 0;background:linear-gradient(180deg,transparent,rgba(12,43,75,.1),transparent);}
+.bg{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+.biz{padding:36px;}
+.bico{width:60px;height:60px;border-radius:15px;margin-bottom:22px;
+  background:rgba(236,27,35,.1);border:1px solid rgba(236,27,35,.25);
+  display:flex;align-items:center;justify-content:center;font-size:1.45rem;color:var(--red);transition:all .3s;}
+.biz:hover .bico{background:var(--red);color:#fff;box-shadow:0 0 24px rgba(236,27,35,.55);}
+.biz h3{font-size:1.05rem;font-weight:700;margin-bottom:11px;}
+.biz p{font-size:.85rem;color:var(--text);line-height:1.72;}
+
+/* MYCASH */
+#mycash{padding:120px 0;
+  background:linear-gradient(135deg,rgba(236,27,35,.06),rgba(12,43,75,.22));
+  border-top:1px solid rgba(236,27,35,.1);border-bottom:1px solid rgba(236,27,35,.1);}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.appbtns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;}
+.appbtn{display:flex;align-items:center;gap:11px;padding:11px 20px;border-radius:11px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transition:all .3s;cursor:pointer;}
+.appbtn:hover{background:rgba(236,27,35,.14);border-color:rgba(236,27,35,.4);transform:translateY(-3px);}
+.appbtn i{font-size:1.7rem;}
+.appbtn .at .as{font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;}
+.appbtn .at .am{font-size:.9rem;font-weight:700;}
+.mycash-vis{display:flex;align-items:center;justify-content:center;position:relative;}
+.pr{position:absolute;border-radius:50%;border:1px solid rgba(236,27,35,.1);
+  top:50%;left:50%;transform:translate(-50%,-50%);animation:prx 3.5s ease-out infinite;}
+.pr1{width:300px;height:300px;}
+.pr2{width:380px;height:380px;animation-delay:1.2s;}
+.pr3{width:460px;height:460px;animation-delay:2.4s;}
+@keyframes prx{0%{opacity:.7;}100%{opacity:0;transform:translate(-50%,-50%) scale(1.12);}}
+.phone{width:260px;height:510px;border-radius:34px;position:relative;z-index:2;
+  background:linear-gradient(160deg,rgba(12,43,75,.7),rgba(4,8,15,.95));
+  border:2px solid rgba(236,27,35,.45);
+  box-shadow:0 0 80px rgba(236,27,35,.2),0 40px 80px rgba(0,0,0,.55);
+  display:flex;flex-direction:column;align-items:center;padding:24px 18px;overflow:hidden;}
+.phone::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--red),transparent);}
+.ph-notch{width:72px;height:5px;background:rgba(255,255,255,.08);border-radius:3px;margin-bottom:20px;}
+.ph-app{font-size:1.6rem;font-weight:800;color:var(--red);margin-bottom:18px;font-family:'Space Grotesk',sans-serif;}
+.ph-items{display:flex;flex-direction:column;gap:9px;width:100%;}
+.phi{background:rgba(236,27,35,.07);border:1px solid rgba(236,27,35,.16);
+  border-radius:9px;padding:10px 13px;font-size:.78rem;color:var(--text);display:flex;align-items:center;gap:9px;}
+.phi i{color:var(--red);width:14px;font-size:.85rem;}
+.ph-bot{margin-top:auto;width:100%;text-align:center;padding-top:16px;border-top:1px solid rgba(255,255,255,.06);}
+.ph-status{font-size:.68rem;color:var(--green);font-weight:700;letter-spacing:.07em;}
+.ph-status::before{content:'● ';font-size:.6rem;}
+
+/* WHY */
+#why{padding:120px 0;}
+.wg{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.why{padding:32px;display:flex;gap:18px;align-items:flex-start;}
+.wico{flex-shrink:0;width:54px;height:54px;border-radius:13px;
+  background:rgba(236,27,35,.08);border:1px solid rgba(236,27,35,.22);
+  display:flex;align-items:center;justify-content:center;font-size:1.25rem;color:var(--red);transition:all .3s;}
+.why:hover .wico{background:var(--red);color:#fff;box-shadow:0 0 22px rgba(236,27,35,.55);}
+.why h3{font-size:.97rem;font-weight:700;margin-bottom:8px;}
+.why p{font-size:.84rem;color:var(--text);line-height:1.72;}
+
+/* STATS */
+#stats{padding:76px 0;
+  background:linear-gradient(135deg,rgba(236,27,35,.08),rgba(12,43,75,.28));
+  border-top:1px solid rgba(236,27,35,.1);border-bottom:1px solid rgba(236,27,35,.1);}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;text-align:center;}
+.snum{font-family:'Space Grotesk',sans-serif;font-size:2.6rem;font-weight:800;
+  background:linear-gradient(135deg,#fff,#FF9A9E);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sline{width:28px;height:2px;background:var(--red);border-radius:1px;margin:8px auto;}
+.slbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;}
+
+/* FOOTER */
+footer{padding:72px 0 0;border-top:1px solid rgba(236,27,35,.1);}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:44px;padding-bottom:56px;}
+.flogo{height:48px;margin-bottom:18px;filter:drop-shadow(0 0 10px rgba(236,27,35,.4));}
+.fbrand p{font-size:.84rem;color:var(--text);line-height:1.72;max-width:270px;margin-bottom:18px;}
+.fcons{display:flex;flex-direction:column;gap:9px;margin-bottom:18px;}
+.fcon{display:flex;align-items:flex-start;gap:9px;font-size:.8rem;color:var(--text);}
+.fcon i{color:var(--red);width:13px;flex-shrink:0;margin-top:2px;}
+.socs{display:flex;gap:9px;}
+.soc{width:36px;height:36px;border-radius:9px;
+  background:rgba(236,27,35,.07);border:1px solid rgba(236,27,35,.2);
+  display:flex;align-items:center;justify-content:center;color:var(--text);font-size:.85rem;transition:all .3s;}
+.soc:hover{background:var(--red);color:#fff;border-color:var(--red);transform:translateY(-3px);box-shadow:0 0 16px rgba(236,27,35,.5);}
+.fcol h4{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:18px;}
+.fcol ul{display:flex;flex-direction:column;gap:10px;}
+.fcol ul a{font-size:.84rem;color:var(--text);transition:all .2s;}
+.fcol ul a:hover{color:var(--white);padding-left:5px;}
+.nrow{display:flex;gap:7px;margin-top:10px;}
+.nrow input{flex:1;padding:9px 12px;border-radius:9px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);
+  color:var(--white);font-size:.8rem;outline:none;}
+.nrow input:focus{border-color:rgba(236,27,35,.4);}
+.nrow input::placeholder{color:var(--muted);}
+.nrow button{padding:9px 14px;border-radius:9px;background:var(--red);
+  border:none;color:#fff;cursor:pointer;font-weight:700;font-size:.76rem;transition:all .3s;}
+.nrow button:hover{background:var(--red2);box-shadow:0 0 16px rgba(236,27,35,.5);}
+.fbot{border-top:1px solid rgba(255,255,255,.05);background:rgba(9,33,57,.3);
+  padding:22px 0;text-align:center;font-size:.77rem;color:var(--muted);}
+.fbot span{color:var(--red);}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}
+.rev.on{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.08s;}.d2{transition-delay:.16s;}.d3{transition-delay:.24s;}.d4{transition-delay:.32s;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  #globe-canvas{width:90%;right:-20%;top:0;transform:none;height:400px;opacity:.35;}
+  .ag,.mg{grid-template-columns:1fr;gap:44px;}
+  .fg{grid-template-columns:1fr 1fr;}
+  .globe-chips{display:none;}
+}
+@media(max-width:768px){
+  .tlinks,.tsoc{display:none;}
+  .nlinks,.ncta{display:none;}
+  .mob-toggle{display:block;}
+  .svc-grid,.pgrid{grid-template-columns:repeat(2,1fr);}
+  .pgrid{grid-template-columns:repeat(2,1fr);}
+  .bg,.wg{grid-template-columns:1fr;}
+  .sgrid{grid-template-columns:repeat(2,1fr);}
+  .fg{grid-template-columns:1fr;gap:24px;}
+  .wrap{padding:0 18px;}
+  .pc.pop{transform:none;}
+}
+@media(max-width:480px){
+  .hbtns{flex-direction:column;}
+  .appbtns{flex-direction:column;}
+  .svc-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="tbi">
+    <div><i class="fas fa-map-marker-alt" style="margin-right:5px"></i>Amal Plaza, Bakaro Market, Mogadishu, Somalia</div>
+    <div class="tlinks">
+      <a href="tel:+252710000000"><i class="fas fa-phone" style="margin-right:4px"></i>+252 71 000000</a>
+      <span>|</span>
+      <a href="mailto:info@amtelkom.com"><i class="fas fa-envelope" style="margin-right:4px"></i>info@amtelkom.com</a>
+      <span>|</span>
+      <span><i class="fas fa-clock" style="margin-right:4px"></i>Sat–Thu: 12:00 AM – 12:00 PM</span>
+    </div>
+    <div class="tsoc">
+      <a href="https://www.facebook.com/Amtelkom" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://twitter.com/amtelkom" target="_blank"><i class="fab fa-x-twitter"></i></a>
+      <a href="https://www.linkedin.com/company/amtelkom" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-in">
+    <a href="#" class="nlogo">
+      <img src="https://amtelkom.com/img/amtelogo.png" alt="AMTEL Ltd"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+      <span class="fb">AMTEL</span>
+    </a>
+    <ul class="nlinks">
+      <li><a href="#">Home</a></li>
+      <li class="ndd"><a href="#">Who We Are ▾</a>
+        <ul class="dm"><li><a href="#">About Us</a></li><li><a href="#">Career</a></li><li><a href="#">Terms &amp; Conditions</a></li></ul>
+      </li>
+      <li class="ndd"><a href="#">Personal ▾</a>
+        <ul class="dm"><li><a href="#">Personal Products</a></li><li><a href="#">Pricing Plans</a></li></ul>
+      </li>
+      <li class="ndd"><a href="#">Business ▾</a>
+        <ul class="dm"><li><a href="#">Business Products</a></li><li><a href="#">My SMS API</a></li></ul>
+      </li>
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+    <a href="#" class="ncta">Get Connected</a>
+    <button class="mob-toggle"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="aurora" id="aurora"></div>
+  <canvas id="globe-canvas"></canvas>
+
+  <!-- Globe data chips -->
+  <div class="globe-chips">
+    <div class="gchip"><span class="dot dot-r"></span>Mogadishu Online</div>
+    <div class="gchip"><span class="dot dot-g"></span>MyCash Active</div>
+    <div class="gchip"><span class="dot dot-w"></span>4G Coverage 100%</div>
+  </div>
+
+  <div class="hero-in">
+    <div class="hero-left">
+      <div class="live-chip"><span class="live-dot"></span>Somalia's #1 Telecom</div>
+      <h1 class="hero-h">Somalia<br>Connected<br>to the <em>World</em></h1>
+      <p class="hero-sub">AMTEL Ltd — part of the Amal Group — delivers 4G mobile, MyCash mobile money, cloud solutions, and fibre broadband across every corner of Somalia with one SIM, zero roaming charges.</p>
+      <div class="hbtns">
+        <a href="#personal" class="btn-r"><i class="fas fa-rocket"></i>Our Services</a>
+        <a href="#about" class="btn-o"><i class="fas fa-circle-info"></i>About AMTEL</a>
+      </div>
+      <div class="hstats">
+        <div class="hs"><div class="v">4G+</div><div class="l">Network</div></div>
+        <div class="hs-sep"></div>
+        <div class="hs"><div class="v">1 SIM</div><div class="l">All Regions</div></div>
+        <div class="hs-sep"></div>
+        <div class="hs"><div class="v">$0</div><div class="l">Roaming</div></div>
+        <div class="hs-sep"></div>
+        <div class="hs"><div class="v">#1</div><div class="l">Cloud Provider</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES STRIP -->
+<section id="services">
+  <div class="wrap">
+    <div class="svc-grid">
+      <div class="gc svc rev">
+        <div class="sico"><i class="fas fa-signal"></i></div>
+        <div><div class="stit">4G Nationwide Network</div><div class="sdesc">One SIM card covers every Somali region — no roaming, no switching, just seamless connection.</div></div>
+      </div>
+      <div class="gc svc rev d1">
+        <div class="sico"><i class="fas fa-wallet"></i></div>
+        <div><div class="stit">MyCash Mobile Money</div><div class="sdesc">Send money, pay bills, buy airtime — Somalia's most trusted mobile financial platform.</div></div>
+      </div>
+      <div class="gc svc rev d2">
+        <div class="sico"><i class="fas fa-cloud"></i></div>
+        <div><div class="stit">Cloud &amp; Broadband</div><div class="sdesc">Somalia's first cloud provider. Enterprise fibre and broadband for homes, businesses, and governments.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="ag">
+      <div class="aimg-wrap rev">
+        <div class="acorner tl"></div><div class="acorner br"></div>
+        <img src="https://amtelkom.com/img/who we are .png" alt="About AMTEL" class="aimg"
+             onerror="this.style.background='rgba(12,43,75,0.5)'"/>
+        <img src="https://amtelkom.com/img/Mycash-about.png" alt="MyCash" class="aimg2"
+             onerror="this.style.display='none'"/>
+      </div>
+      <div class="rev d1">
+        <div class="slabel">About Us</div>
+        <h2 class="stitle">Helping You Achieve Seamless Communication</h2>
+        <div class="redbar"></div>
+        <p style="font-size:.92rem;color:var(--text);line-height:1.78;margin-bottom:10px">At AMTEL Ltd, we are dedicated to providing top-quality telecommunications services to individuals, businesses, and government entities across Somalia.</p>
+        <p style="font-size:.92rem;color:var(--text);line-height:1.78">With a focus on innovation and customer satisfaction, we deliver reliable solutions that empower communities and connect the nation. Our services include mobile voice and data, fixed voice and data, messaging, MyCash, cloud solutions, and broadband internet.</p>
+        <ul class="checks">
+          <li class="ck"><i class="fas fa-check-circle"></i>Nationwide Network Coverage</li>
+          <li class="ck"><i class="fas fa-check-circle"></i>Secure Mobile Money — MyCash</li>
+          <li class="ck"><i class="fas fa-check-circle"></i>Affordable Services for All</li>
+          <li class="ck"><i class="fas fa-check-circle"></i>Somalia's First Cloud Provider</li>
+          <li class="ck"><i class="fas fa-check-circle"></i>Innovative Cloud Solutions</li>
+        </ul>
+        <div class="abrow">
+          <a href="#" class="btn-r">Read More</a>
+          <div class="abph">
+            <div class="ico"><i class="fas fa-phone"></i></div>
+            <div><div style="font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px">Call Us</div><div>+252 71 000000</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sh c">
+      <div class="slabel">Pricing Plans</div>
+      <h2 class="stitle">Choose Your Bulaal Package</h2>
+      <div class="redbar c"></div>
+      <p class="ssub">High-speed 4G internet, unlimited calls, and SMS at affordable rates. Pick the plan that works for you!</p>
+    </div>
+    <div class="pgrid">
+      <div class="gc pc rev">
+        <div class="pnm">Bulaal Lite</div>
+        <div class="pamt"><span class="pdol">$</span><span class="pnum">0.25</span><span class="pper">/ 18 Hours</span></div>
+        <div class="pdiv"></div>
+        <ul class="pfs">
+          <li class="pf"><i class="fas fa-infinity"></i><strong>Unlimited</strong>&nbsp;Data</li>
+          <li class="pf"><i class="fas fa-phone"></i><strong>Unlimited</strong>&nbsp;Voice</li>
+          <li class="pf"><i class="fas fa-sms"></i><strong>Unlimited</strong>&nbsp;SMS</li>
+        </ul>
+        <a href="#" class="btn-o" style="width:100%;justify-content:center">Subscribe Now</a>
+      </div>
+      <div class="gc pc pop rev d1">
+        <div class="ptag">POPULAR</div>
+        <div class="pnm" style="margin-top:22px">Bulaal Standard</div>
+        <div class="pamt"><span class="pdol">$</span><span class="pnum">0.50</span><span class="pper">/ 36 Hours</span></div>
+        <div class="pdiv"></div>
+        <ul class="pfs">
+          <li class="pf"><i class="fas fa-infinity"></i><strong>Unlimited</strong>&nbsp;Data</li>
+          <li class="pf"><i class="fas fa-phone"></i><strong>Unlimited</strong>&nbsp;Voice</li>
+          <li class="pf"><i class="fas fa-sms"></i><strong>Unlimited</strong>&nbsp;SMS</li>
+        </ul>
+        <a href="#" class="btn-r" style="width:100%;justify-content:center">Subscribe Now</a>
+      </div>
+      <div class="gc pc rev d2">
+        <div class="pnm">Bulaal Plus</div>
+        <div class="pamt"><span class="pdol">$</span><span class="pnum">1</span><span class="pper">/ 3 Days</span></div>
+        <div class="pdiv"></div>
+        <ul class="pfs">
+          <li class="pf"><i class="fas fa-infinity"></i><strong>Unlimited</strong>&nbsp;Data</li>
+          <li class="pf"><i class="fas fa-phone"></i><strong>Unlimited</strong>&nbsp;Voice</li>
+          <li class="pf"><i class="fas fa-sms"></i><strong>Unlimited</strong>&nbsp;SMS</li>
+        </ul>
+        <a href="#" class="btn-o" style="width:100%;justify-content:center">Subscribe Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAL -->
+<section id="personal">
+  <div class="wrap">
+    <div class="sh c">
+      <div class="slabel">Personal</div>
+      <h2 class="stitle">Our Customers' Favourite Personal Products</h2>
+      <div class="redbar c"></div>
+      <p class="ssub">Here are some of our customers' favourite personal products &amp; services.</p>
+    </div>
+    <div class="pg">
+      <div class="prod rev"><div class="pico2"><i class="fas fa-phone-volume"></i></div><div class="pnm2">Voice Calls</div></div>
+      <div class="prod rev d1"><div class="pico2"><i class="fas fa-comment-dots"></i></div><div class="pnm2">SMS</div></div>
+      <div class="prod rev d2"><div class="pico2"><i class="fas fa-wallet"></i></div><div class="pnm2">MyCash</div></div>
+      <div class="prod rev d3"><div class="pico2"><i class="fas fa-wifi"></i></div><div class="pnm2">4G Internet</div></div>
+      <div class="prod rev"><div class="pico2"><i class="fas fa-network-wired"></i></div><div class="pnm2">Fiber Internet</div></div>
+      <div class="prod rev d1"><div class="pico2"><i class="fas fa-globe"></i></div><div class="pnm2">Roaming</div></div>
+      <div class="prod rev d2"><div class="pico2"><i class="fas fa-box-open"></i></div><div class="pnm2">Bulaal Packages</div></div>
+      <div class="prod rev d3"><div class="pico2"><i class="fas fa-cloud"></i></div><div class="pnm2">Cloud Services</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS -->
+<section id="business">
+  <div class="wrap">
+    <div class="sh c">
+      <div class="slabel">Business</div>
+      <h2 class="stitle">Our Customers' Favourite Business Products</h2>
+      <div class="redbar c"></div>
+      <p class="ssub">Grow your business and engage your customers through our advanced enterprise solutions.</p>
+    </div>
+    <div class="bg">
+      <div class="gc biz rev"><div class="bico"><i class="fas fa-paper-plane"></i></div><h3>My SMS API</h3><p>Enable your organization to create and send marketing SMS campaigns seamlessly while integrating through our advanced messaging API.</p></div>
+      <div class="gc biz rev d1"><div class="bico"><i class="fas fa-tachometer-alt"></i></div><h3>High-Speed Enterprise Internet</h3><p>Blazing-fast, secure, and dependable internet tailored for large organizations and institutions across Somalia.</p></div>
+      <div class="gc biz rev"><div class="bico"><i class="fas fa-headset"></i></div><h3>IVR Solutions</h3><p>Effortless Customer Support with IVR Solutions for Call Centers. Automate and scale your customer communication.</p></div>
+      <div class="gc biz rev d1"><div class="bico"><i class="fas fa-hashtag"></i></div><h3>USSD Short Codes</h3><p>Enhance customer engagement and connect with your global audience using unique short codes tailored for your business.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MYCASH -->
+<section id="mycash">
+  <div class="wrap">
+    <div class="mg">
+      <div class="rev">
+        <div class="slabel">MyCash</div>
+        <h2 class="stitle">Empowering Lives, One Connection at a Time</h2>
+        <div class="redbar"></div>
+        <p style="font-size:.92rem;color:var(--text);line-height:1.78;margin-bottom:10px">With AMTEL's innovative MyCash solutions, connect, communicate, and thrive. Send money, pay bills, and manage your finances — all from your phone.</p>
+        <p style="font-size:.92rem;color:var(--text);line-height:1.78">MyCash is Somalia's most trusted mobile money platform — safe, fast, and available everywhere AMTEL's network reaches.</p>
+        <div class="appbtns">
+          <a href="https://play.google.com/store/apps/details?id=com.amtel.mycash.subscriber.live" target="_blank" class="appbtn">
+            <i class="fab fa-google-play" style="color:var(--red)"></i>
+            <div class="at"><div class="as">Get it on</div><div class="am">Google Play</div></div>
+          </a>
+          <a href="https://apps.apple.com/pl/app/mycash-subscriber/id1500234077" target="_blank" class="appbtn">
+            <i class="fab fa-apple" style="color:#fff"></i>
+            <div class="at"><div class="as">Download on the</div><div class="am">App Store</div></div>
+          </a>
+        </div>
+      </div>
+      <div class="mycash-vis rev d1">
+        <div class="pr pr1"></div><div class="pr pr2"></div><div class="pr pr3"></div>
+        <div class="phone">
+          <div class="ph-notch"></div>
+          <div class="ph-app">MyCash</div>
+          <div class="ph-items">
+            <div class="phi"><i class="fas fa-paper-plane"></i>Send Money</div>
+            <div class="phi"><i class="fas fa-file-invoice-dollar"></i>Pay Bills</div>
+            <div class="phi"><i class="fas fa-mobile-alt"></i>Buy Airtime</div>
+            <div class="phi"><i class="fas fa-history"></i>Transaction History</div>
+            <div class="phi"><i class="fas fa-shield-alt"></i>Secure &amp; Encrypted</div>
+          </div>
+          <div class="ph-bot"><div class="ph-status">Active &amp; Secure</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="wrap">
+    <div class="sh c">
+      <div class="slabel">Why Choose Us</div>
+      <h2 class="stitle">AMTEL: Revolutionizing Telecommunications in Somalia</h2>
+      <div class="redbar c"></div>
+      <p class="ssub">The only provider offering seamless connectivity across all Somali regions with a single SIM card — no roaming charges.</p>
+    </div>
+    <div class="wg">
+      <div class="gc why rev"><div class="wico"><i class="fas fa-sim-card"></i></div><div><h3>Nationwide SIM Coverage</h3><p>One SIM card for all Somali regions without roaming costs — from Mogadishu to Puntland and everywhere in between.</p></div></div>
+      <div class="gc why rev d1"><div class="wico"><i class="fas fa-lock"></i></div><div><h3>Secure Mobile Money</h3><p>MyCash ensures safe and seamless financial transactions with bank-level security for every transfer.</p></div></div>
+      <div class="gc why rev"><div class="wico"><i class="fas fa-tags"></i></div><div><h3>Affordable Services</h3><p>Affordable pricing for voice, data, and cloud — designed for individuals, families, and businesses of all sizes.</p></div></div>
+      <div class="gc why rev d1"><div class="wico"><i class="fas fa-cloud-upload-alt"></i></div><div><h3>Somalia's First Cloud Provider</h3><p>Leading the way in cloud solutions — scalable, secure, always-available infrastructure for every organization.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="wrap">
+    <div class="sgrid">
+      <div class="rev"><div class="snum">4G+</div><div class="sline"></div><div class="slbl">Network Technology</div></div>
+      <div class="rev d1"><div class="snum">All Regions</div><div class="sline"></div><div class="slbl">National Coverage</div></div>
+      <div class="rev d2"><div class="snum">#1</div><div class="sline"></div><div class="slbl">Cloud Provider Somalia</div></div>
+      <div class="rev d3"><div class="snum">1 SIM</div><div class="sline"></div><div class="slbl">Zero Roaming Fees</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div class="fbrand">
+        <img src="https://amtelkom.com/img/amtelogo.png" alt="AMTEL Ltd" class="flogo" onerror="this.style.display='none'"/>
+        <p>AMTEL Ltd is Somalia's leading telecommunications company — mobile voice, 4G data, MyCash mobile money, and broadband internet, part of the Amal Group.</p>
+        <div class="fcons">
+          <div class="fcon"><i class="fas fa-map-marker-alt"></i>Amal Plaza, Bakaro Market, Mogadishu, Somalia</div>
+          <div class="fcon"><i class="fas fa-phone"></i>+252 71 000000</div>
+          <div class="fcon"><i class="fas fa-envelope"></i>info@amtelkom.com</div>
+          <div class="fcon"><i class="fas fa-clock"></i>Sat–Thu: 12:00 AM – 12:00 PM</div>
+        </div>
+        <div class="socs">
+          <a href="https://twitter.com/amtelkom" target="_blank" class="soc"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://www.facebook.com/Amtelkom" target="_blank" class="soc"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.youtube.com/@amtelkom" target="_blank" class="soc"><i class="fab fa-youtube"></i></a>
+          <a href="https://www.linkedin.com/company/amtelkom" target="_blank" class="soc"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://www.instagram.com/amtelkom" target="_blank" class="soc"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="fcol"><h4>Quick Links</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Our Services</a></li><li><a href="#">Pricing Plans</a></li><li><a href="#">Support</a></li><li><a href="#">Career</a></li></ul></div>
+      <div class="fcol"><h4>Popular Links</h4><ul><li><a href="#">About Us</a></li><li><a href="#">MyCash</a></li><li><a href="#">Business Products</a></li><li><a href="#">Personal Products</a></li><li><a href="#">Get In Touch</a></li><li><a href="#">My SMS API</a></li></ul></div>
+      <div class="fcol"><h4>Newsletter</h4>
+        <p style="font-size:.82rem;color:var(--text);line-height:1.65;margin-bottom:6px">Stay updated with AMTEL's latest offers and product launches.</p>
+        <div class="nrow"><input type="email" placeholder="Your email address"/><button>Sign Up</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="fbot"><p>© 2024 <span>Amtelkom.com</span> — All Rights Reserved · Designed by <span>AMTEL Ltd</span></p></div>
+</footer>
+
+<script>
+/* ============================================================
+   THREE.JS GLOBE
+============================================================ */
+(function(){
+  const canvas=document.getElementById('globe-canvas');
+  const W=canvas.offsetWidth||window.innerWidth*.55;
+  const H=canvas.offsetHeight||window.innerHeight;
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setSize(W,H);renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(45,W/H,0.1,1000);
+  camera.position.set(0,0,2.8);
+
+  // Globe
+  const geo=new THREE.SphereGeometry(1,64,64);
+  const mat=new THREE.MeshPhongMaterial({
+    color:0x0A1628,emissive:0x060C18,
+    wireframe:false,transparent:true,opacity:.95
+  });
+  const globe=new THREE.Mesh(geo,mat);
+  scene.add(globe);
+
+  // Wireframe overlay
+  const wgeo=new THREE.SphereGeometry(1.002,28,28);
+  const wmat=new THREE.MeshBasicMaterial({color:0x1A3560,wireframe:true,transparent:true,opacity:.15});
+  scene.add(new THREE.Mesh(wgeo,wmat));
+
+  // Outer glow shell
+  const ggeo=new THREE.SphereGeometry(1.04,32,32);
+  const gmat=new THREE.MeshBasicMaterial({color:0xEC1B23,transparent:true,opacity:.04,side:THREE.BackSide});
+  scene.add(new THREE.Mesh(ggeo,gmat));
+
+  // Lights
+  scene.add(new THREE.AmbientLight(0xffffff,.3));
+  const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(5,3,5);scene.add(dl);
+  const rl=new THREE.PointLight(0xEC1B23,1.2,6);rl.position.set(-2,1,2);scene.add(rl);
+  const gl2=new THREE.PointLight(0x00A859,.6,6);gl2.position.set(2,-1,-2);scene.add(gl2);
+
+  // Lat/Lon to 3D
+  function ll2v(lat,lon,r=1){
+    const phi=(90-lat)*Math.PI/180;
+    const theta=(lon+180)*Math.PI/180;
+    return new THREE.Vector3(
+      -r*Math.sin(phi)*Math.cos(theta),
+      r*Math.cos(phi),
+      r*Math.sin(phi)*Math.sin(theta)
+    );
+  }
+
+  // City dots
+  const cities=[
+    {lat:2,lon:45,color:0xEC1B23,size:.028,label:'Mogadishu'},
+    {lat:51.5,lon:-0.1,color:0xFF3B42,size:.018},
+    {lat:1.3,lon:103.8,color:0xFF3B42,size:.018},
+    {lat:25.2,lon:55.3,color:0xFF3B42,size:.018},
+    {lat:-1.3,lon:36.8,color:0x00A859,size:.018},
+    {lat:30,lon:31.2,color:0xFF3B42,size:.018},
+    {lat:40.7,lon:-74,color:0xFF3B42,size:.018},
+    {lat:11.6,lon:43.1,color:0x00A859,size:.018},
+    {lat:9.0,lon:38.7,color:0x00A859,size:.018},
+  ];
+  cities.forEach(c=>{
+    const dg=new THREE.SphereGeometry(c.size,12,12);
+    const dm=new THREE.MeshBasicMaterial({color:c.color});
+    const dot=new THREE.Mesh(dg,dm);
+    const v=ll2v(c.lat,c.lon,1.01);
+    dot.position.copy(v);globe.add(dot);
+    // Glow halo
+    const hg=new THREE.SphereGeometry(c.size*2.2,12,12);
+    const hm=new THREE.MeshBasicMaterial({color:c.color,transparent:true,opacity:.18});
+    const halo=new THREE.Mesh(hg,hm);halo.position.copy(v);globe.add(halo);
+  });
+
+  // Arc from Mogadishu to each city
+  function makeArc(p1,p2,col,segs=64){
+    const pts=[];
+    for(let i=0;i<=segs;i++){
+      const t=i/segs;
+      const v=new THREE.Vector3().lerpVectors(p1,p2,t).normalize();
+      const h=Math.sin(Math.PI*t)*.35;
+      pts.push(v.multiplyScalar(1+h));
+    }
+    const curve=new THREE.CatmullRomCurve3(pts);
+    const ag=new THREE.TubeGeometry(curve,segs,0.004,4,false);
+    const am=new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.55});
+    return new THREE.Mesh(ag,am);
+  }
+
+  const mog=ll2v(2,45,1.01);
+  [
+    {lat:51.5,lon:-0.1,col:0xEC1B23},
+    {lat:1.3,lon:103.8,col:0xEC1B23},
+    {lat:25.2,lon:55.3,col:0xFF3B42},
+    {lat:-1.3,lon:36.8,col:0x00A859},
+    {lat:30,lon:31.2,col:0xFF3B42},
+    {lat:40.7,lon:-74,col:0xEC1B23},
+    {lat:11.6,lon:43.1,col:0x00A859},
+    {lat:9.0,lon:38.7,col:0x00A859},
+  ].forEach(c=>{
+    const arc=makeArc(mog,ll2v(c.lat,c.lon,1.01),c.col);
+    globe.add(arc);
+  });
+
+  // Stars
+  const spos=[];
+  for(let i=0;i<1800;i++){
+    spos.push((Math.random()-.5)*20,(Math.random()-.5)*20,(Math.random()-.5)*20);
+  }
+  const sbuf=new THREE.BufferGeometry();
+  sbuf.setAttribute('position',new THREE.Float32BufferAttribute(spos,3));
+  const smat=new THREE.PointsMaterial({color:0xffffff,size:.02,transparent:true,opacity:.55});
+  scene.add(new THREE.Points(sbuf,smat));
+
+  // Particle ring
+  const rpos=[];
+  for(let i=0;i<500;i++){
+    const a=Math.random()*Math.PI*2;
+    const r=1.3+Math.random()*.4;
+    rpos.push(Math.cos(a)*r,( Math.random()-.5)*.06,Math.sin(a)*r);
+  }
+  const rbuf=new THREE.BufferGeometry();
+  rbuf.setAttribute('position',new THREE.Float32BufferAttribute(rpos,3));
+  const rmat=new THREE.PointsMaterial({color:0xEC1B23,size:.012,transparent:true,opacity:.45});
+  const ring=new THREE.Points(rbuf,rmat);scene.add(ring);
+
+  // Mouse rotate
+  let mx=0,my=0,tx=0,ty=0;
+  window.addEventListener('mousemove',e=>{
+    mx=(e.clientX/window.innerWidth-.5)*1.2;
+    my=(e.clientY/window.innerHeight-.5)*1.2;
+  });
+
+  // Resize
+  window.addEventListener('resize',()=>{
+    const nw=canvas.offsetWidth||window.innerWidth*.55;
+    const nh=canvas.offsetHeight||window.innerHeight;
+    renderer.setSize(nw,nh);camera.aspect=nw/nh;camera.updateProjectionMatrix();
+  });
+
+  let t=0;
+  function animate(){
+    requestAnimationFrame(animate);
+    tx+=(mx-tx)*.04;ty+=(my-ty)*.04;
+    globe.rotation.y=t*.003+tx*.4;
+    globe.rotation.x=ty*.25;
+    ring.rotation.y=-t*.004;
+    t++;renderer.render(scene,camera);
+  }
+  animate();
+})();
+
+/* ============================================================
+   AURORA STREAKS
+============================================================ */
+(function(){
+  const aurora=document.getElementById('aurora');
+  for(let i=0;i<18;i++){
+    const l=document.createElement('div');
+    l.className='aurora-line';
+    l.style.cssText=`left:${Math.random()*100}%;height:${120+Math.random()*200}px;animation-delay:${Math.random()*6}s;animation-duration:${5+Math.random()*5}s;`;
+    aurora.appendChild(l);
+  }
+})();
+
+/* ============================================================
+   SCROLL REVEAL
+============================================================ */
+(function(){
+  const obs=new IntersectionObserver(en=>en.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}
+  }),{threshold:.08});
+  document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+})();
+
+/* ============================================================
+   NAV SCROLL
+============================================================ */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').style.background=
+    window.scrollY>50?'rgba(4,8,15,0.99)':'rgba(4,8,15,0.92)';
+});
+
+/* ============================================================
+   MOBILE MENU
+============================================================ */
+(function(){
+  const btn=document.querySelector('.mob-toggle');
+  const links=document.querySelector('.nlinks');
+  if(!btn)return;
+  let open=false;
+  btn.addEventListener('click',()=>{
+    open=!open;
+    if(open){
+      links.style.cssText='display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:rgba(4,8,15,0.99);padding:14px 22px;gap:3px;border-bottom:1px solid rgba(236,27,35,.2);backdrop-filter:blur(24px);z-index:999;';
+      btn.innerHTML='<i class="fas fa-times"></i>';
+    }else{
+      links.style.cssText='';
+      btn.innerHTML='<i class="fas fa-bars"></i>';
+    }
+  });
+})();
+</script>
+</body>
+</html>
